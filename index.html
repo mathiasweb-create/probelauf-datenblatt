@@ -47,10 +47,10 @@ dt{color:var(--mute);font-size:15px}dd{margin:0;overflow-wrap:anywhere;white-spa
 #versand a.taste{display:inline-block;font-weight:600;min-height:48px;padding:11px 20px;border-radius:6px;border:1px solid var(--line);color:inherit;text-decoration:none}
 dialog{width:min(420px,calc(100vw - 32px));padding:20px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit}dialog::backdrop{background:#0008}dialog h2{margin:0}dialog p{margin:6px 0 14px}#versand dialog a.taste,dialog button{display:block;width:100%;margin-top:10px;text-align:center}
 
-#teilen{width:100%}#empfaenger{overflow-wrap:anywhere}
+#kopiert{white-space:nowrap}#empfaenger{overflow-wrap:anywhere}
 #uweg{margin-top:8px;min-height:44px;padding:6px 14px}
 </style></head><body>
-<div id="probe"><p><strong>Probelauf.</strong> Bitte nur erfundene Daten eingeben. <span id="weg">Das PDF geht über den Dienst FormSubmit an die Testadresse, nicht an die Schule.</span><br><button type="button" id="fuellen">Testdaten einsetzen</button></p></div>
+<div id="probe"><p><strong>Probelauf.</strong> Bitte nur erfundene Daten eingeben. Sie senden das PDF selbst aus Ihrer E-Mail-App an die Testadresse, nicht an die Schule.<br><button type="button" id="fuellen">Testdaten einsetzen</button></p></div>
 <main>
 <header class="schule"><p>Pflichtschulcluster</p><p class="name"><span>VS Angerberg</span>, <span>VS Mariastein</span></p><p>Linden 7, 6320 Angerberg</p></header>
 <h1>Datenblatt zur Schuleinschreibung</h1>
@@ -68,11 +68,9 @@ dialog{width:min(420px,calc(100vw - 32px));padding:20px;border:1px solid var(--l
 </form>
 <section id="versand" hidden><h2 tabindex="-1">Mit Ihrer E-Mail senden</h2>
 <p>Das Datenblatt ist als PDF fertig. Sie schicken es jetzt aus Ihrer eigenen E-Mail-App.</p>
-<div id="handy"><ol><li>Unten auf „E-Mail versenden“ tippen und Ihre E-Mail-App auswählen. Das PDF hängt schon an.</li>
-<li>In der E-Mail das Feld „An“ antippen, noch einmal antippen und „Einsetzen“ wählen. Die Adresse ist schon kopiert.</li>
-<li>Auf „Senden“ tippen.</li></ol>
-<p>Empfänger: <strong id="empfaenger"></strong></p>
-<button type="button" class="haupt" id="teilen">E-Mail versenden</button></div>
+<div id="handy"><ol><li id="schritt-adresse">Adresse der Schule kopieren.<br><strong id="empfaenger"></strong><br><button type="button" id="kopieren">Adresse kopieren</button> <span id="kopiert" role="status"></span></li>
+<li>Auf „E-Mail versenden“ tippen und Ihre E-Mail-App auswählen. Das PDF hängt schon an.<br><button type="button" class="haupt" id="teilen">E-Mail versenden</button></li>
+<li><span id="ansatz">In der E-Mail zweimal ins Feld „An“ tippen und „Einsetzen“ wählen.</span> Dann auf „Senden“ tippen.</li></ol></div>
 <div id="computer"><ol><li>PDF speichern.<br><button type="button" id="speichern">PDF speichern</button></li>
 <li>E-Mail öffnen und auswählen, womit Sie senden. Empfänger, Betreff und Text stehen schon drinnen.<br><button type="button" class="haupt" id="mailen">E-Mail versenden</button></li>
 <li>In der E-Mail das gespeicherte PDF anhängen (Büroklammer) und auf „Senden“ tippen.</li></ol></div>
@@ -87,16 +85,13 @@ dialog{width:min(420px,calc(100vw - 32px));padding:20px;border:1px solid var(--l
 <script src="jspdf.umd.min.js"></script><script src="fonts.js"></script><script src="vorlage.js"></script><script src="datenblatt.js"></script>
 <script>
 {
-// Kennung des Empfängers bei FormSubmit, damit die E-Mail-Adresse nicht öffentlich im Code steht.
-const KENNUNG='fe91a00e89336babe89d24f3ace41640';
-// Variante „eigene E-Mail“: Der Empfänger steht als base64url im QR-Code (#mail=…), damit er nicht öffentlich im Code steht.
-const AN=(()=>{try{const a=atob(location.hash.match(/^#mail=([\w-]+)$/)[1].replace(/-/g,'+').replace(/_/g,'/'));return /^[^\s@,;?&]+@[^\s@,;?&]+$/.test(a)?a:''}catch{return''}})();
+// Der Empfänger steht als base64url im QR-Code (#mail=…, früher #an=…), damit er nicht öffentlich im Code steht.
+const AN=(()=>{try{const a=atob(location.hash.match(/^#(?:mail|an)=([\w-]+)$/)[1].replace(/-/g,'+').replace(/_/g,'/'));return /^[^\s@,;?&]+@[^\s@,;?&]+$/.test(a)?a:''}catch{return''}})();
 const lager={hol(k){try{return sessionStorage.getItem(k)}catch{return null}},setz(k,v){try{sessionStorage.setItem(k,v)}catch{}},weg(k){try{sessionStorage.removeItem(k)}catch{}}};
 const {SCHRITTE,TESTDATEN,pdf,dateiname,datum}=Datenblatt,$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const FELDER=SCHRITTE.flatMap(s=>s.gruppen.flatMap(g=>g.felder));
 let striche=[],strich=null;
-const LETZTE=AN?'Weiter zum Versand':'Absenden';
 let schritt=0,gesendet=false;
 const kl={text:'',tel:'type="tel" inputmode="tel"',email:'type="email" inputmode="email"',datum:'type="date" max="2100-12-31"',svnr:'inputmode="numeric" maxlength="12"'};
 const feld=f=>{
@@ -123,7 +118,7 @@ const pruefe=f=>{const w=roh(f),e=$(f.id);
 const melde=(f,t)=>{const box=document.querySelector(`[data-f="${f.id}"]`),e=$(f.id);box.querySelector('.fehler')?.remove();if(!e)return;
   e.toggleAttribute('aria-invalid',false);if(t){e.setAttribute('aria-invalid','true');const p=document.createElement('p');p.className='fehler';p.textContent=t;box.append(p)}};
 const zeige=(n,fokus=true)=>{schritt=n;seiten.forEach((s,i)=>s.hidden=i!==n);const letzte=n===seiten.length-1;
-  $('stand').textContent=`Schritt ${n+1} von ${seiten.length}`;$('balken').value=n+1;$('zurueck').hidden=n===0;$('weiter').textContent=letzte?LETZTE:'Weiter';$('meldung').hidden=true;
+  $('stand').textContent=`Schritt ${n+1} von ${seiten.length}`;$('balken').value=n+1;$('zurueck').hidden=n===0;$('weiter').textContent=letzte?'Weiter zum Versand':'Weiter';$('meldung').hidden=true;
   if(letzte){uebersicht();$('heute').textContent=new Date().toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'})}if(fokus){scrollTo(0,0);seiten[n].querySelector('h2').focus({preventScroll:true})}};
 const uebersicht=()=>{const d=daten();$('liste').innerHTML=SCHRITTE.map(s=>`<h3>${esc(s.titel)}</h3>`+s.gruppen.map(g=>{const z=g.felder.filter(f=>[].concat(d[f.id]??'').join(''));return z.length?`<dl>${g.titel?`<div><dt><strong>${esc(g.titel)}</strong></dt><dd></dd></div>`:''}${z.map(f=>`<div><dt>${esc(f.label)}</dt><dd>${esc(f.typ==='datum'?datum(d[f.id]):[].concat(d[f.id]).join(', '))}</dd></div>`).join('')}</dl>`:''}).join('')).join('')};
 const sag=t=>{$('meldung').hidden=false;$('mtext').textContent=t};
@@ -151,11 +146,14 @@ const womit=(an,titel,text)=>{
   return{gmail:`https://mail.google.com/mail/?view=cm&fs=1&to=${e(an)}&su=${e(titel)}&body=${e(text)}`,outlook:`https://outlook.live.com/mail/0/deeplink/compose?to=${e(an)}&${q}`,andere}};
 function versand(d,doc){
   const text=brief(d),datei=new File([doc.output('blob')],dateiname(d),{type:'application/pdf'}),handy=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare?.({files:[datei]});
-  // Am Handy nimmt die E-Mail-App das PDF über das Teilen-Menü mit. Eine Empfängeradresse lässt sich dort nicht übergeben, sie wird kopiert.
-  $('handy').hidden=!handy;$('computer').hidden=handy;$('empfaenger').textContent=AN;
+  // Am Handy nimmt die E-Mail-App das PDF über das Teilen-Menü mit. Eine Empfängeradresse lässt sich dort nicht übergeben, dafür gibt es den Knopf „Adresse kopieren“.
+  $('handy').hidden=!handy;$('computer').hidden=handy;$('empfaenger').textContent=AN;$('kopiert').textContent='';$('schritt-adresse').hidden=!AN;if(!AN)$('ansatz').textContent='In der E-Mail bei „An“ die Testadresse eintragen.';
   const sagv=t=>{$('vhinweis').textContent=t};sagv('');
-  // Kopieren und Teilen müssen im selben Antippen starten, sonst blockiert Safari das Teilen.
-  $('teilen').onclick=()=>{sagv('');(navigator.clipboard?.writeText(AN)??Promise.reject()).catch(()=>sagv('Die Adresse ließ sich nicht kopieren. Bitte tippen Sie sie bei „An“ ein.'));
+  $('kopieren').onclick=()=>(navigator.clipboard?.writeText(AN)??Promise.reject()).then(()=>{$('kopiert').textContent='Kopiert'},()=>{$('kopiert').textContent='';sagv('Die Adresse ließ sich nicht kopieren. Bitte tippen Sie sie bei „An“ ein.')});
+  // Das Teilen muss direkt im Antippen starten, sonst blockiert Safari es.
+  $('teilen').onclick=()=>{sagv('');
+    // Auch hier kopieren, falls jemand den Knopf „Adresse kopieren“ auslässt.
+    if(AN)navigator.clipboard?.writeText(AN).catch(()=>{});
     navigator.share({files:[datei],title:betreff(d),text}).catch(e=>{if(e.name!=='AbortError'){$('handy').hidden=true;$('computer').hidden=false;sagv('Die Auswahl ließ sich nicht öffnen. Bitte gehen Sie so vor wie oben beschrieben.')}})};
   $('speichern').onclick=()=>doc.save(dateiname(d));
   const post=womit(AN,betreff(d),text);
@@ -170,21 +168,11 @@ function senden(){
   if(gesendet)return;
   const o=$('ortunter').value.trim(),u=unterschrieben();hinweis('ortfeld',o?'':'Bitte den Ort eingeben.');hinweis('ufeld',u?'':'Bitte unterschreiben.');
   if(!o){$('ortunter').focus();return}if(!u){cv.scrollIntoView({block:'center'});return}
-  if(AN){try{const d=daten();lager.setz('entwurf',JSON.stringify({d,n:schritt,u:striche}));versand(d,pdf(d,{jsPDF:jspdf.jsPDF,fonts:PDF_FONTS,vorlage:VORLAGE,unterschrift:{striche}}))}catch(e){sag('Das PDF ließ sich nicht erstellen. '+e.message)}return}
-  const w=$('weiter'),z=$('zurueck');w.disabled=z.disabled=true;w.textContent='Wird gesendet …';
-  try{
-    const d=daten(),doc=pdf(d,{jsPDF:jspdf.jsPDF,fonts:PDF_FONTS,vorlage:VORLAGE,unterschrift:{striche}});
-    // Übertragen werden das PDF und der Name des Kindes im Betreff, keine weiteren einzelnen Angaben.
-    const f=document.createElement('form');f.method='POST';f.enctype='multipart/form-data';f.action='https://formsubmit.co/'+KENNUNG;f.hidden=true;
-    const dazu=(name,value)=>{const e=document.createElement('input');e.type='hidden';e.name=name;e.value=value;f.append(e)};
-    dazu('_subject',betreff(d));dazu('_captcha','false');dazu('_next',location.origin+location.pathname+'?danke');
-    dazu('Hinweis','Probelauf mit erfundenen Daten. Das ausgefüllte Datenblatt hängt als PDF an.');
-    const t=new DataTransfer();t.items.add(new File([doc.output('blob')],dateiname(d),{type:'application/pdf'}));
-    const e=document.createElement('input');e.type='file';e.name='attachment';e.files=t.files;f.append(e);document.body.append(f);
-    // Falls der Versand scheitert, sind die Angaben nach „Zurück“ noch da. Nach dem Absenden werden sie gelöscht.
+  try{const d=daten();
+    // Damit die Angaben erhalten bleiben, wenn der Browser die Seite beim Wechsel in die E-Mail-App neu lädt.
     lager.setz('entwurf',JSON.stringify({d,n:schritt,u:striche}));
-    f.submit();sag('Das Datenblatt wird gesendet. Das kann bis zu einer Minute dauern, bitte lassen Sie die Seite offen.');
-  }catch(e){sag('Das Datenblatt wurde nicht abgeschickt. '+e.message);w.disabled=z.disabled=false;w.textContent='Absenden'}
+    versand(d,pdf(d,{jsPDF:jspdf.jsPDF,fonts:PDF_FONTS,vorlage:VORLAGE,unterschrift:{striche}}));
+  }catch(e){sag('Das PDF ließ sich nicht erstellen. '+e.message)}
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();
   if(schritt===seiten.length-1)return void senden();
@@ -197,12 +185,7 @@ $('form').addEventListener('change',e=>{bedingt();
   if(f)setTimeout(()=>melde(f,pruefe(f)),300)});
 $('zurueck').onclick=()=>zeige(schritt-1);
 $('fuellen').onclick=()=>{if(gesendet)return;$('versand').hidden=true;$('form').hidden=false;uloeschen();setzen(TESTDATEN);FELDER.forEach(f=>melde(f,''));zeige(seiten.length-1)};
-if(AN)$('weg').textContent='Sie senden das PDF selbst aus Ihrer E-Mail-App an die Testadresse, nicht an die Schule.';
 const start=s=>{if(s?.d)setzen(s.d);else bedingt();if(s?.u)striche=s.u;zeige(s?.n||0,false)};
-if(location.search==='?danke'){
-  gesendet=true;lager.weg('entwurf');$('form').hidden=true;$('probe').querySelector('button').hidden=true;
-  sag('Danke, das Datenblatt wurde abgeschickt. Sie können diese Seite jetzt schließen.');
-}else{let alt=null;try{alt=JSON.parse(lager.hol('entwurf'))}catch{}start(alt||{})}
-addEventListener('pageshow',e=>{if(e.persisted&&!gesendet){$('weiter').disabled=$('zurueck').disabled=false;$('weiter').textContent='Absenden';$('meldung').hidden=true}});
+let alt=null;try{alt=JSON.parse(lager.hol('entwurf'))}catch{}start(alt||{});
 }
 </script></body></html>

@@ -8,6 +8,4 @@ Online-Formular, das im Browser ein PDF im Aufbau der Papiervorlage erzeugt und 
 - `fonts.js`: Schrift Carlito (SIL Open Font License)
 - `jspdf.umd.min.js`: jsPDF 4.2.1 (MIT)
 
-Der Versand läuft über FormSubmit und ist nur für den Probelauf gedacht. Vor dem Echtbetrieb ist er durch den Server der Schule zu ersetzen.
-
-Variante über die eigene E-Mail: Mit `#mail=<Adresse als base64url>` in der Webadresse erzeugt die Seite nur das PDF. Am Handy geben die Eltern es über das Teilen-Menü an ihre E-Mail-App weiter und setzen die kopierte Adresse ein. Am Computer speichern sie es und hängen es an die vorausgefüllte E-Mail an. Ohne diesen Zusatz gilt der Versand über FormSubmit.
+Versand: Die Eltern senden das PDF aus ihrer eigenen E-Mail-App, ohne Versanddienst. Am Handy geben sie es über das Teilen-Menü an die App weiter und setzen die kopierte Adresse ein. Am Computer speichern sie es und hängen es an die vorausgefüllte E-Mail an. Die Empfängeradresse steht im QR-Code als `#mail=<Adresse als base64url>`.
