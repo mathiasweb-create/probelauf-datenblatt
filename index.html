@@ -45,7 +45,7 @@ dt{color:var(--mute);font-size:15px}dd{margin:0;overflow-wrap:anywhere;white-spa
 #unter{display:block;width:100%;height:170px;background:#fff;border:1px solid var(--line);border-radius:6px;touch-action:none;cursor:crosshair}
 #uweg{margin-top:8px;min-height:44px;padding:6px 14px}
 </style></head><body>
-<div id="probe"><p><strong>Probelauf.</strong> Bitte nur erfundene Daten eingeben. Das PDF geht über den Dienst FormSubmit an die Testadresse, nicht an die Schule.<br><button type="button" id="fuellen">Testdaten einsetzen</button></p></div>
+<div id="probe"><p><strong>Probelauf.</strong> Bitte nur erfundene Daten eingeben. Das PDF geht an die Testadresse, nicht an die Schule.<br><button type="button" id="fuellen">Testdaten einsetzen</button></p></div>
 <main>
 <p class="schule">Volksschule Angerberg</p>
 <h1>Datenblatt zur Schuleinschreibung</h1>
@@ -61,16 +61,13 @@ dt{color:var(--mute);font-size:15px}dd{margin:0;overflow-wrap:anywhere;white-spa
 <p>Kopien der Dokumente geben Sie bitte Ihrem Kind mit oder bringen sie zum Einschreibetermin.</p></section>
 <div class="knopf" id="nav"><button type="button" id="zurueck">Zurück</button><button type="submit" class="haupt" id="weiter">Weiter</button></div>
 </form>
-<div id="meldung" role="status" hidden><p id="mtext"></p></div>
+<div id="meldung" role="status" hidden><p id="mtext"></p><button type="button" id="laden" hidden>PDF speichern</button></div>
 </main>
 <script src="jspdf.umd.min.js"></script><script src="fonts.js"></script><script src="vorlage.js"></script><script src="datenblatt.js"></script>
 <script>
 {
-// Kennung des Empfängers bei FormSubmit. Solange sie leer ist, kommt die Adresse aus dem QR-Code (#an=…), damit sie nicht öffentlich im Code steht.
-const KENNUNG='';
-const lager={hol(k){try{return sessionStorage.getItem(k)}catch{return null}},setz(k,v){try{sessionStorage.setItem(k,v)}catch{}},weg(k){try{sessionStorage.removeItem(k)}catch{}}};
-const empfaenger=()=>{if(KENNUNG)return KENNUNG;const m=location.hash.match(/^#an=([\w-]+)$/);if(m)lager.setz('an',m[1]);
-  try{const a=atob((m?.[1]||lager.hol('an')||'').replace(/-/g,'+').replace(/_/g,'/'));return/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(a)?a:''}catch{return''}};
+// Adresse der Google-Web-App, die das PDF an die Testadresse mailt. Der Empfänger steht nur dort, nicht in diesem Code.
+const VERSAND='';
 const {SCHRITTE,TESTDATEN,pdf,dateiname,datum}=Datenblatt,$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const FELDER=SCHRITTE.flatMap(s=>s.gruppen.flatMap(g=>g.felder));
@@ -104,7 +101,7 @@ const zeige=(n,fokus=true)=>{schritt=n;seiten.forEach((s,i)=>s.hidden=i!==n);con
   $('stand').textContent=`Schritt ${n+1} von ${seiten.length}`;$('balken').value=n+1;$('zurueck').hidden=n===0;$('weiter').textContent=letzte?'Absenden':'Weiter';$('meldung').hidden=true;
   if(letzte){uebersicht();$('heute').textContent=new Date().toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'})}if(fokus){scrollTo(0,0);seiten[n].querySelector('h2').focus({preventScroll:true})}};
 const uebersicht=()=>{const d=daten();$('liste').innerHTML=SCHRITTE.map(s=>`<h3>${esc(s.titel)}</h3>`+s.gruppen.map(g=>{const z=g.felder.filter(f=>[].concat(d[f.id]??'').join(''));return z.length?`<dl>${g.titel?`<div><dt><strong>${esc(g.titel)}</strong></dt><dd></dd></div>`:''}${z.map(f=>`<div><dt>${esc(f.label)}</dt><dd>${esc(f.typ==='datum'?datum(d[f.id]):[].concat(d[f.id]).join(', '))}</dd></div>`).join('')}</dl>`:''}).join('')).join('')};
-const sag=t=>{$('meldung').hidden=false;$('mtext').textContent=t};
+const sag=(t,laden)=>{$('meldung').hidden=false;$('mtext').textContent=t;$('laden').hidden=!laden};
 const cv=$('unter'),cx=cv.getContext('2d');
 const linie=()=>{const k=devicePixelRatio||1,b=cv.clientWidth,h=cv.clientHeight;if(!b)return;
   if(cv.width!==Math.round(b*k)){cv.width=Math.round(b*k);cv.height=Math.round(h*k)}
@@ -119,26 +116,28 @@ $('uweg').onclick=uloeschen;new ResizeObserver(linie).observe(cv);
 const hinweis=(id,t)=>{const b=$(id);b.querySelector('.fehler')?.remove();if(t){const p=document.createElement('p');p.className='fehler';p.textContent=t;b.append(p)}};
 // Ein Strich muss eine erkennbare Größe haben, ein versehentlicher Punkt zählt nicht.
 const unterschrieben=()=>{const p=striche.flat();return p.length>5&&Math.max(...p.map(q=>q[0]))-Math.min(...p.map(q=>q[0]))>30};
-function senden(){
+const b64=buf=>{let t='';const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=8192)t+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(t)};
+let datei=null;
+async function senden(){
   if(gesendet)return;
   const o=$('ortunter').value.trim(),u=unterschrieben();hinweis('ortfeld',o?'':'Bitte den Ort eingeben.');hinweis('ufeld',u?'':'Bitte unterschreiben.');
   if(!o){$('ortunter').focus();return}if(!u){cv.scrollIntoView({block:'center'});return}
+  if(!VERSAND){sag('Der Versand ist noch nicht eingerichtet. Es wurde nichts abgeschickt.');return}
   const w=$('weiter'),z=$('zurueck');w.disabled=z.disabled=true;w.textContent='Wird gesendet …';
   try{
-    const an=empfaenger();
-    if(!an)throw new Error('Der Empfänger fehlt. Bitte öffnen Sie die Seite über den QR-Code.');
-    const d=daten(),doc=pdf(d,{jsPDF:jspdf.jsPDF,fonts:PDF_FONTS,vorlage:VORLAGE,unterschrift:{striche}});
-    // Nur das PDF wird übertragen, keine einzelnen Angaben.
-    const f=document.createElement('form');f.method='POST';f.enctype='multipart/form-data';f.action='https://formsubmit.co/'+(KENNUNG||an);f.hidden=true;
-    const dazu=(name,value)=>{const e=document.createElement('input');e.type='hidden';e.name=name;e.value=value;f.append(e)};
-    dazu('_subject','Probelauf Schuleinschreibung: neues Datenblatt');dazu('_captcha','false');dazu('_next',location.origin+location.pathname+'?danke');
-    dazu('Hinweis','Probelauf mit erfundenen Daten. Das ausgefüllte Datenblatt hängt als PDF an.');
-    const t=new DataTransfer();t.items.add(new File([doc.output('blob')],dateiname(d),{type:'application/pdf'}));
-    const e=document.createElement('input');e.type='file';e.name='attachment';e.files=t.files;f.append(e);document.body.append(f);
-    // Falls der Versand scheitert, sind die Angaben nach „Zurück“ noch da. Nach dem Absenden werden sie gelöscht.
-    lager.setz('entwurf',JSON.stringify({d,n:schritt,u:striche}));
-    f.submit();
-  }catch(e){sag('Das Datenblatt wurde nicht abgeschickt. '+e.message);w.disabled=z.disabled=false;w.textContent='Absenden'}
+    const d=daten(),doc=pdf(d,{jsPDF:jspdf.jsPDF,fonts:PDF_FONTS,vorlage:VORLAGE,unterschrift:{striche}}),name=dateiname(d);
+    datei={name,blob:doc.output('blob')};
+    let r;
+    try{
+      // text/plain, weil Google keine Vorabanfrage (CORS-Preflight) beantwortet.
+      const a=await fetch(VERSAND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:name.replace(/\.pdf$/,''),pdf:b64(doc.output('arraybuffer'))}),signal:AbortSignal.timeout?.(60000)});
+      r=await a.json();
+    }catch{throw new Error('Es kam keine Bestätigung. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es noch einmal. Ihre Angaben bleiben erhalten.')}
+    if(!r.ok)throw new Error('Das Datenblatt wurde nicht abgeschickt: '+r.fehler+'.');
+    gesendet=true;$('form').hidden=true;$('fuellen').hidden=true;
+    sag('Danke, das Datenblatt wurde abgeschickt.',true);scrollTo(0,0);
+  }catch(e){sag(e.message,!!datei)}
+  finally{w.disabled=z.disabled=false;w.textContent='Absenden'}
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();
   if(schritt===seiten.length-1)return void senden();
@@ -152,10 +151,7 @@ $('form').addEventListener('change',e=>{bedingt();
 $('zurueck').onclick=()=>zeige(schritt-1);
 $('fuellen').onclick=()=>{if(gesendet)return;uloeschen();setzen(TESTDATEN);FELDER.forEach(f=>melde(f,''));zeige(seiten.length-1)};
 const start=s=>{if(s?.d)setzen(s.d);else bedingt();if(s?.u)striche=s.u;zeige(s?.n||0,false)};
-if(location.search==='?danke'){
-  gesendet=true;lager.weg('entwurf');$('form').hidden=true;$('probe').querySelector('button').hidden=true;
-  sag('Danke, das Datenblatt wurde abgeschickt. Sie können diese Seite jetzt schließen.');
-}else{let alt=null;try{alt=JSON.parse(lager.hol('entwurf'))}catch{}start(alt||{});empfaenger()}
-addEventListener('pageshow',e=>{if(e.persisted&&!gesendet){$('weiter').disabled=$('zurueck').disabled=false;$('weiter').textContent='Absenden'}});
+$('laden').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(datei.blob);a.download=datei.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+start({});
 }
 </script></body></html>
