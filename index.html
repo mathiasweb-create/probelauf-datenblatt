@@ -13,7 +13,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-app
 #probe{background:var(--test);padding:10px 16px}
 #probe p{max-width:640px;margin:0 auto;font-size:15px}
 main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-.schule{margin:0;color:var(--mute);font-size:15px}
+.schule{text-align:center;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--ink)}.schule p{margin:0;font-size:15px}.schule .name{font-size:20px;font-weight:700;line-height:1.3}.schule .name span{white-space:nowrap}
 h1{font-size:26px;line-height:1.15;margin:2px 0 18px;text-wrap:balance}
 #stand{margin:0 0 6px;font-size:15px;color:var(--mute)}
 progress{width:100%;height:6px;appearance:none;border:0;border-radius:3px;background:var(--soft);overflow:hidden;display:block}
@@ -51,7 +51,7 @@ dialog{width:min(420px,calc(100vw - 32px));padding:20px;border:1px solid var(--l
 </style></head><body>
 <div id="probe"><p><strong>Probelauf.</strong> Bitte nur erfundene Daten eingeben. <span id="weg">Das PDF geht über den Dienst FormSubmit an die Testadresse, nicht an die Schule.</span><br><button type="button" id="fuellen">Testdaten einsetzen</button></p></div>
 <main>
-<p class="schule">Volksschule Angerberg</p>
+<header class="schule"><p>Pflichtschulcluster</p><p class="name"><span>VS Angerberg</span>, <span>VS Mariastein</span></p><p>Linden 7, 6320 Angerberg</p></header>
 <h1>Datenblatt zur Schuleinschreibung</h1>
 <form id="form" novalidate autocomplete="off">
 <p id="stand"></p><progress id="balken" max="6" value="1" aria-labelledby="stand"></progress>
