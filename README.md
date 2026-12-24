@@ -10,4 +10,4 @@ Online-Formular, das im Browser ein PDF im Aufbau der Papiervorlage erzeugt und 
 
 Der Versand läuft über FormSubmit und ist nur für den Probelauf gedacht. Vor dem Echtbetrieb ist er durch den Server der Schule zu ersetzen.
 
-Variante über die eigene E-Mail: Mit `#mail=<Adresse als base64url>` in der Webadresse erzeugt die Seite nur das PDF. Die Eltern speichern es und hängen es an die vorausgefüllte E-Mail an, oder sie senden es über das Teilen-Menü des Handys. Ohne diesen Zusatz gilt der Versand über FormSubmit.
+Variante über die eigene E-Mail: Mit `#mail=<Adresse als base64url>` in der Webadresse erzeugt die Seite nur das PDF. Die Eltern speichern es und hängen es an die vorausgefüllte E-Mail an. Ohne diesen Zusatz gilt der Versand über FormSubmit.

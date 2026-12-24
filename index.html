@@ -44,10 +44,9 @@ dt{color:var(--mute);font-size:15px}dd{margin:0;overflow-wrap:anywhere;white-spa
 #heute{margin:0;min-height:46px;padding:10px 0}
 #unter{display:block;width:100%;height:170px;background:#fff;border:1px solid var(--line);border-radius:6px;touch-action:none;cursor:crosshair}
 #versand ol{margin:14px 0 0;padding-left:22px}#versand li{margin:0 0 12px}#versand li>button,#versand li>a{margin-top:6px}
-.adr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px}.adr strong{overflow-wrap:anywhere}
 #versand a.taste{display:inline-block;font-weight:600;min-height:48px;padding:11px 20px;border-radius:6px;border:1px solid var(--line);color:inherit;text-decoration:none}
 dialog{width:min(420px,calc(100vw - 32px));padding:20px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit}dialog::backdrop{background:#0008}dialog h2{margin:0}dialog p{margin:6px 0 14px}#versand dialog a.taste,dialog button{display:block;width:100%;margin-top:10px;text-align:center}
-dialog .hilfe{margin:6px 0 0}
+
 #uweg{margin-top:8px;min-height:44px;padding:6px 14px}
 </style></head><body>
 <div id="probe"><p><strong>Probelauf.</strong> Bitte nur erfundene Daten eingeben. <span id="weg">Das PDF geht über den Dienst FormSubmit an die Testadresse, nicht an die Schule.</span><br><button type="button" id="fuellen">Testdaten einsetzen</button></p></div>
@@ -71,11 +70,9 @@ dialog .hilfe{margin:6px 0 0}
 <ol><li>PDF speichern.<br><button type="button" id="speichern">PDF speichern</button></li>
 <li>E-Mail öffnen und auswählen, womit Sie senden. Empfänger, Betreff und Text stehen schon drinnen.<br><button type="button" class="haupt" id="mailen">E-Mail versenden</button></li>
 <li>In der E-Mail das gespeicherte PDF anhängen (Büroklammer) und auf „Senden“ tippen.</li></ol>
-<div class="adr"><span>Empfänger: <strong id="empfaenger"></strong></span><button type="button" id="kopieren">Adresse kopieren</button></div>
 <dialog id="womit" aria-labelledby="womit-t"><h2 id="womit-t">Mit welcher E-Mail möchten Sie senden?</h2>
 <p>Haben Sie dort mehrere Adressen, wählen Sie die richtige in der E-Mail bei „Von“.</p>
 <a class="taste" id="gmail">Gmail</a><a class="taste" id="outlook">Outlook</a><a class="taste" id="andere">Standard-App für E-Mails</a>
-<div id="handy"><button type="button" id="teilen" aria-describedby="teilen-h">Weitere Apps …</button><p class="hilfe" id="teilen-h">Hier hängt das PDF schon an. Dafür setzen Sie die Adresse bei „An“ selbst ein, sie ist dann schon kopiert.</p></div>
 <button type="button" id="womit-zu">Abbrechen</button></dialog>
 <p id="vhinweis" role="status"></p>
 <div class="knopf"><button type="button" id="aendern">Angaben ändern</button><button type="button" id="fertig">Ich habe die E-Mail gesendet</button></div></section>
@@ -146,15 +143,9 @@ const womit=(an,titel,text)=>{
   if(/Android/.test(ua)){const app=p=>`intent:${an}?${q}#Intent;scheme=mailto;action=android.intent.action.SENDTO;package=${p};end`;return{gmail:app('com.google.android.gm'),outlook:app('com.microsoft.office.outlook'),andere}}
   if(/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)return{gmail:`googlegmail:///co?to=${e(an)}&${q}`,outlook:`ms-outlook://compose?to=${e(an)}&${q}`,andere};
   return{gmail:`https://mail.google.com/mail/?view=cm&fs=1&to=${e(an)}&su=${e(titel)}&body=${e(text)}`,outlook:`https://outlook.live.com/mail/0/deeplink/compose?to=${e(an)}&${q}`,andere}};
-const kopiere=()=>navigator.clipboard?.writeText(AN)??Promise.reject();
 function versand(d,doc){
-  const datei=new File([doc.output('blob')],dateiname(d),{type:'application/pdf'}),text=brief(d),handy=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare?.({files:[datei]});
+  const text=brief(d);
   const sagv=t=>{$('vhinweis').textContent=t};sagv('');
-  $('empfaenger').textContent=AN;$('handy').hidden=!handy;
-  // Kopieren und Teilen müssen im selben Antippen starten, sonst blockiert Safari das Teilen.
-  $('teilen').onclick=()=>{$('womit').close();kopiere().catch(()=>sagv('Die Adresse ließ sich nicht kopieren. Bitte tippen Sie sie in das Feld „An“.'));
-    navigator.share({files:[datei],title:betreff(d),text}).catch(e=>{if(e.name!=='AbortError')sagv('Die Auswahl ließ sich nicht öffnen. Bitte speichern Sie das PDF und tippen Sie oben auf „E-Mail versenden“.')})};
-  $('kopieren').onclick=()=>kopiere().then(()=>sagv('Adresse kopiert.'),()=>sagv('Kopieren nicht möglich. Bitte markieren Sie die Adresse.'));
   $('speichern').onclick=()=>doc.save(dateiname(d));
   const post=womit(AN,betreff(d),text);
   for(const n of['gmail','outlook','andere']){const a=$(n);a.href=post[n];const web=post[n].startsWith('https:');a.target=web?'_blank':'';a.rel=web?'noopener':'';
