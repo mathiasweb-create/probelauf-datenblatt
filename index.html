@@ -124,10 +124,10 @@ function senden(){
   const w=$('weiter'),z=$('zurueck');w.disabled=z.disabled=true;w.textContent='Wird gesendet …';
   try{
     const d=daten(),doc=pdf(d,{jsPDF:jspdf.jsPDF,fonts:PDF_FONTS,vorlage:VORLAGE,unterschrift:{striche}});
-    // Nur das PDF wird übertragen, keine einzelnen Angaben.
+    // Übertragen werden das PDF und der Name des Kindes im Betreff, keine weiteren einzelnen Angaben.
     const f=document.createElement('form');f.method='POST';f.enctype='multipart/form-data';f.action='https://formsubmit.co/'+KENNUNG;f.hidden=true;
     const dazu=(name,value)=>{const e=document.createElement('input');e.type='hidden';e.name=name;e.value=value;f.append(e)};
-    dazu('_subject','Probelauf Schuleinschreibung: neues Datenblatt');dazu('_captcha','false');dazu('_next',location.origin+location.pathname+'?danke');
+    dazu('_subject',`Schuleinschreibung: ${d.nachname} ${d.vorname}`.replace(/\s+/g,' ').trim());dazu('_captcha','false');dazu('_next',location.origin+location.pathname+'?danke');
     dazu('Hinweis','Probelauf mit erfundenen Daten. Das ausgefüllte Datenblatt hängt als PDF an.');
     const t=new DataTransfer();t.items.add(new File([doc.output('blob')],dateiname(d),{type:'application/pdf'}));
     const e=document.createElement('input');e.type='file';e.name='attachment';e.files=t.files;f.append(e);document.body.append(f);
