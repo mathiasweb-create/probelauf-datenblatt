@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de-AT"><head><meta charset="utf-8">
+<title>Probelauf Datenblatt Schuleinschreibung</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171c);--ink:light-dark(#16181d,#f0f1f4);--mute:light-dark(#555b67,#a9afbc);--line:light-dark(#8a909c,#737a88);--soft:light-dark(#e2e4e9,#2f333c);--act:light-dark(#1f3fae,#9db4ff);--on:light-dark(#fff,#10131a);--test:light-dark(#ffe27a,#5a4700);--err:light-dark(#b3201a,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+#probe{background:var(--test);padding:10px 16px}
+#probe p{max-width:640px;margin:0 auto;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.schule{margin:0;color:var(--mute);font-size:15px}
+h1{font-size:26px;line-height:1.15;margin:2px 0 18px;text-wrap:balance}
+#stand{margin:0 0 6px;font-size:15px;color:var(--mute)}
+progress{width:100%;height:6px;appearance:none;border:0;border-radius:3px;background:var(--soft);overflow:hidden;display:block}
+progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress-value{background:var(--act)}progress::-moz-progress-bar{background:var(--act)}
+h2{font-size:21px;line-height:1.25;margin:24px 0 4px}h2:focus{outline:0}
+h3{font-size:17px;margin:32px 0 0;padding-top:20px;border-top:1px solid var(--soft)}
+.felder{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;margin-top:14px;align-items:end}
+.f{grid-column:1/-1;border:0;margin:0;padding:0}.f.halb{grid-column:auto}
+.l,legend{display:block;font-weight:600;font-size:15px;padding:0;margin-bottom:5px}
+.hilfe{display:block;color:var(--mute);font-size:14px;margin:-3px 0 6px}
+input:not([type=radio]):not([type=checkbox]),textarea{width:100%;min-height:46px;padding:10px 12px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;appearance:none;display:block;text-align:start}
+textarea{min-height:76px;resize:vertical}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 11px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.opt label:has(:checked){border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+.opt input{width:19px;height:19px;margin:0;accent-color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.fehler{color:var(--err);font-size:14px;margin:5px 0 0}
+[aria-invalid=true]{border-color:var(--err)!important}
+.knopf{display:flex;gap:10px;margin-top:28px}
+button{font:inherit;font-weight:600;min-height:48px;padding:10px 20px;border-radius:6px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+button.haupt{background:var(--act);border-color:var(--act);color:var(--on);flex:1}
+button:disabled{opacity:.55;cursor:default}
+#probe button{min-height:44px;padding:6px 14px;margin-top:8px;border-color:currentColor}
+dl{margin:10px 0 0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--soft)}
+dt{color:var(--mute);font-size:15px}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+#meldung{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:6px}#meldung p{margin:0}#meldung button{margin-top:12px}
+#heute{margin:0;min-height:46px;padding:10px 0}
+#unter{display:block;width:100%;height:170px;background:#fff;border:1px solid var(--line);border-radius:6px;touch-action:none;cursor:crosshair}
+#uweg{margin-top:8px;min-height:44px;padding:6px 14px}
+</style></head><body>
+<div id="probe"><p><strong>Probelauf.</strong> Bitte nur erfundene Daten eingeben. Das PDF geht über den Dienst FormSubmit an die Testadresse, nicht an die Schule.<br><button type="button" id="fuellen">Testdaten einsetzen</button></p></div>
+<main>
+<p class="schule">Volksschule Angerberg</p>
+<h1>Datenblatt zur Schuleinschreibung</h1>
+<form id="form" novalidate autocomplete="off">
+<p id="stand"></p><progress id="balken" max="6" value="1" aria-labelledby="stand"></progress>
+<div id="schritte"></div>
+<section id="pruefen" hidden><h2 tabindex="-1">Angaben prüfen und unterschreiben</h2><div id="liste"></div>
+<h3>Unterschrift</h3>
+<div class="felder"><div class="f halb" id="ortfeld"><label class="l" for="ortunter">Ort (Pflichtfeld)</label><input id="ortunter"></div>
+<div class="f halb"><span class="l">Datum</span><p id="heute"></p></div>
+<div class="f" id="ufeld"><span class="l" id="utext">Unterschrift (Pflichtfeld)</span><span class="hilfe">Mit dem Finger oder mit gedrückter Maustaste im weißen Feld schreiben.</span>
+<canvas id="unter" role="img" aria-labelledby="utext" tabindex="-1"></canvas><button type="button" id="uweg">Unterschrift löschen</button></div></div>
+<p>Kopien der Dokumente geben Sie bitte Ihrem Kind mit oder bringen sie zum Einschreibetermin.</p></section>
+<div class="knopf" id="nav"><button type="button" id="zurueck">Zurück</button><button type="submit" class="haupt" id="weiter">Weiter</button></div>
+</form>
+<div id="meldung" role="status" hidden><p id="mtext"></p></div>
+</main>
+<script src="jspdf.umd.min.js"></script><script src="fonts.js"></script><script src="vorlage.js"></script><script src="datenblatt.js"></script>
+<script>
+{
+// Kennung des Empfängers bei FormSubmit. Solange sie leer ist, kommt die Adresse aus dem QR-Code (#an=…), damit sie nicht öffentlich im Code steht.
+const KENNUNG='';
+const lager={hol(k){try{return sessionStorage.getItem(k)}catch{return null}},setz(k,v){try{sessionStorage.setItem(k,v)}catch{}},weg(k){try{sessionStorage.removeItem(k)}catch{}}};
+const empfaenger=()=>{if(KENNUNG)return KENNUNG;const m=location.hash.match(/^#an=([\w-]+)$/);if(m)lager.setz('an',m[1]);
+  try{const a=atob((m?.[1]||lager.hol('an')||'').replace(/-/g,'+').replace(/_/g,'/'));return/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(a)?a:''}catch{return''}};
+const {SCHRITTE,TESTDATEN,pdf,dateiname,datum}=Datenblatt,$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const FELDER=SCHRITTE.flatMap(s=>s.gruppen.flatMap(g=>g.felder));
+let striche=[],strich=null;
+let schritt=0,gesendet=false;
+const kl={text:'',tel:'type="tel" inputmode="tel"',email:'type="email" inputmode="email"',datum:'type="date" max="2100-12-31"',svnr:'inputmode="numeric" maxlength="12"'};
+const feld=f=>{
+  const h=f.hilfe?`<span class="hilfe" id="${f.id}-h">${esc(f.hilfe)}</span>`:'',b=f.hilfe?` aria-describedby="${f.id}-h"`:'',st=f.pflicht?' (Pflichtfeld)':'';
+  if(f.opt)return `<fieldset class="f" data-f="${f.id}"${b}><legend>${esc(f.label)}</legend>${h}<div class="opt">${f.opt.map((o,i)=>`<label><input type="${f.typ==='mehrfach'?'checkbox':'radio'}" name="${f.id}" id="${f.id}-${i}x" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></fieldset>`;
+  const e=f.typ==='lang'?`<textarea id="${f.id}" rows="2"${b}></textarea>`:`<input id="${f.id}"${b} ${f.typ==='zahl'?`type="number" inputmode="numeric" min="0" max="${f.max}"`:kl[f.typ]}>`;
+  return `<div class="f${f.halb?' halb':''}" data-f="${f.id}"><label class="l" for="${f.id}">${esc(f.label)}${st}</label>${h}${e}</div>`};
+$('schritte').innerHTML=SCHRITTE.map(s=>`<section hidden><h2 tabindex="-1">${esc(s.titel)}</h2>${s.text?`<p>${esc(s.text)}</p>`:''}${s.gruppen.map(g=>`${g.titel?`<h3>${esc(g.titel)}</h3>`:''}<div class="felder">${g.felder.map(feld).join('')}</div>`).join('')}</section>`).join('');
+const seiten=[...$('schritte').children,$('pruefen')];
+const roh=f=>{if(!f.opt)return $(f.id).value.trim();const a=[...document.querySelectorAll(`[name="${f.id}"]:checked`)].map(e=>e.value);return f.typ==='mehrfach'?a:a[0]||''};
+const sichtbar=f=>!f.wenn||[].concat(roh(FELDER.find(x=>x.id===f.wenn[0]))).includes(f.wenn[1]);
+const daten=()=>Object.assign({ortunter:$('ortunter').value.trim()},Object.fromEntries(FELDER.filter(sichtbar).map(f=>[f.id,roh(f)])));
+const setzen=d=>{for(const f of FELDER){const w=d[f.id]??'';if(f.opt)document.querySelectorAll(`[name="${f.id}"]`).forEach(e=>e.checked=[].concat(w).includes(e.value));else $(f.id).value=w}$('ortunter').value=d.ortunter||'';bedingt()};
+const bedingt=()=>FELDER.filter(f=>f.wenn).forEach(f=>document.querySelector(`[data-f="${f.id}"]`).hidden=!sichtbar(f));
+const pruefe=f=>{const w=roh(f),e=$(f.id);
+  if(!sichtbar(f)||f.opt)return'';
+  if(e.validity.badInput)return f.typ==='datum'?'Bitte das Datum vollständig eingeben.':'Bitte eine Zahl eingeben.';
+  if(!w)return f.pflicht?'Bitte ausfüllen.':'';
+  if(f.typ==='svnr'&&!/^\d{4} ?\d{6}$/.test(w))return'Die Nummer hat 10 Ziffern, zum Beispiel 1234 010120.';
+  if(f.typ==='email'&&!e.validity.valid)return'Bitte die E-Mail-Adresse prüfen, zum Beispiel name@example.com.';
+  if(f.typ==='zahl'&&!e.validity.valid)return`Bitte eine ganze Zahl von 0 bis ${f.max} eingeben.`;
+  if(f.typ==='datum'&&f.id!=='pflicht'&&new Date(w)>new Date())return'Das Datum liegt in der Zukunft.';
+  return''};
+const melde=(f,t)=>{const box=document.querySelector(`[data-f="${f.id}"]`),e=$(f.id);box.querySelector('.fehler')?.remove();if(!e)return;
+  e.toggleAttribute('aria-invalid',false);if(t){e.setAttribute('aria-invalid','true');const p=document.createElement('p');p.className='fehler';p.textContent=t;box.append(p)}};
+const zeige=(n,fokus=true)=>{schritt=n;seiten.forEach((s,i)=>s.hidden=i!==n);const letzte=n===seiten.length-1;
+  $('stand').textContent=`Schritt ${n+1} von ${seiten.length}`;$('balken').value=n+1;$('zurueck').hidden=n===0;$('weiter').textContent=letzte?'Absenden':'Weiter';$('meldung').hidden=true;
+  if(letzte){uebersicht();$('heute').textContent=new Date().toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'})}if(fokus){scrollTo(0,0);seiten[n].querySelector('h2').focus({preventScroll:true})}};
+const uebersicht=()=>{const d=daten();$('liste').innerHTML=SCHRITTE.map(s=>`<h3>${esc(s.titel)}</h3>`+s.gruppen.map(g=>{const z=g.felder.filter(f=>[].concat(d[f.id]??'').join(''));return z.length?`<dl>${g.titel?`<div><dt><strong>${esc(g.titel)}</strong></dt><dd></dd></div>`:''}${z.map(f=>`<div><dt>${esc(f.label)}</dt><dd>${esc(f.typ==='datum'?datum(d[f.id]):[].concat(d[f.id]).join(', '))}</dd></div>`).join('')}</dl>`:''}).join('')).join('')};
+const sag=t=>{$('meldung').hidden=false;$('mtext').textContent=t};
+const cv=$('unter'),cx=cv.getContext('2d');
+const linie=()=>{const k=devicePixelRatio||1,b=cv.clientWidth,h=cv.clientHeight;if(!b)return;
+  if(cv.width!==Math.round(b*k)){cv.width=Math.round(b*k);cv.height=Math.round(h*k)}
+  cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,b,h);cx.lineWidth=2.4;cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#000';
+  for(const s of striche){cx.beginPath();cx.moveTo(...s[0]);if(s.length===1)cx.lineTo(s[0][0]+.1,s[0][1]);for(const p of s.slice(1))cx.lineTo(...p);cx.stroke()}};
+const punkt=e=>{const r=cv.getBoundingClientRect();return[+(Math.max(0,Math.min(r.width,e.clientX-r.left-1))).toFixed(1),+(Math.max(0,Math.min(r.height,e.clientY-r.top-1))).toFixed(1)]};
+const uloeschen=()=>{striche=[];strich=null;linie()};
+cv.addEventListener('pointerdown',e=>{if(strich||e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);strich={id:e.pointerId,p:[punkt(e)]};striche.push(strich.p);hinweis('ufeld','');linie()});
+cv.addEventListener('pointermove',e=>{if(strich?.id!==e.pointerId)return;for(const x of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])strich.p.push(punkt(x));linie()});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(strich?.id===e.pointerId)strich=null});
+$('uweg').onclick=uloeschen;new ResizeObserver(linie).observe(cv);
+const hinweis=(id,t)=>{const b=$(id);b.querySelector('.fehler')?.remove();if(t){const p=document.createElement('p');p.className='fehler';p.textContent=t;b.append(p)}};
+// Ein Strich muss eine erkennbare Größe haben, ein versehentlicher Punkt zählt nicht.
+const unterschrieben=()=>{const p=striche.flat();return p.length>5&&Math.max(...p.map(q=>q[0]))-Math.min(...p.map(q=>q[0]))>30};
+function senden(){
+  if(gesendet)return;
+  const o=$('ortunter').value.trim(),u=unterschrieben();hinweis('ortfeld',o?'':'Bitte den Ort eingeben.');hinweis('ufeld',u?'':'Bitte unterschreiben.');
+  if(!o){$('ortunter').focus();return}if(!u){cv.scrollIntoView({block:'center'});return}
+  const w=$('weiter'),z=$('zurueck');w.disabled=z.disabled=true;w.textContent='Wird gesendet …';
+  try{
+    const an=empfaenger();
+    if(!an)throw new Error('Der Empfänger fehlt. Bitte öffnen Sie die Seite über den QR-Code.');
+    const d=daten(),doc=pdf(d,{jsPDF:jspdf.jsPDF,fonts:PDF_FONTS,vorlage:VORLAGE,unterschrift:{striche}});
+    // Nur das PDF wird übertragen, keine einzelnen Angaben.
+    const f=document.createElement('form');f.method='POST';f.enctype='multipart/form-data';f.action='https://formsubmit.co/'+(KENNUNG||an);f.hidden=true;
+    const dazu=(name,value)=>{const e=document.createElement('input');e.type='hidden';e.name=name;e.value=value;f.append(e)};
+    dazu('_subject','Probelauf Schuleinschreibung: neues Datenblatt');dazu('_captcha','false');dazu('_next',location.origin+location.pathname+'?danke');
+    dazu('Hinweis','Probelauf mit erfundenen Daten. Das ausgefüllte Datenblatt hängt als PDF an.');
+    const t=new DataTransfer();t.items.add(new File([doc.output('blob')],dateiname(d),{type:'application/pdf'}));
+    const e=document.createElement('input');e.type='file';e.name='attachment';e.files=t.files;f.append(e);document.body.append(f);
+    // Falls der Versand scheitert, sind die Angaben nach „Zurück“ noch da. Nach dem Absenden werden sie gelöscht.
+    lager.setz('entwurf',JSON.stringify({d,n:schritt,u:striche}));
+    f.submit();
+  }catch(e){sag('Das Datenblatt wurde nicht abgeschickt. '+e.message);w.disabled=z.disabled=false;w.textContent='Absenden'}
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  if(schritt===seiten.length-1)return void senden();
+  let erster;for(const f of SCHRITTE[schritt].gruppen.flatMap(g=>g.felder)){const t=pruefe(f);melde(f,t);if(t&&!erster)erster=$(f.id)}
+  if(erster)erster.focus();else zeige(schritt+1)});
+$('form').addEventListener('change',e=>{bedingt();
+  // Wer nach dem Unterschreiben etwas ändert, unterschreibt neu.
+  if(striche.length&&e.target.id!=='ortunter')uloeschen();const f=FELDER.find(f=>f.id===e.target.id);
+  // Verzögert, damit die Schaltfläche beim Antippen nicht unter dem Finger wegrutscht.
+  if(f)setTimeout(()=>melde(f,pruefe(f)),300)});
+$('zurueck').onclick=()=>zeige(schritt-1);
+$('fuellen').onclick=()=>{if(gesendet)return;uloeschen();setzen(TESTDATEN);FELDER.forEach(f=>melde(f,''));zeige(seiten.length-1)};
+const start=s=>{if(s?.d)setzen(s.d);else bedingt();if(s?.u)striche=s.u;zeige(s?.n||0,false)};
+if(location.search==='?danke'){
+  gesendet=true;lager.weg('entwurf');$('form').hidden=true;$('probe').querySelector('button').hidden=true;
+  sag('Danke, das Datenblatt wurde abgeschickt. Sie können diese Seite jetzt schließen.');
+}else{let alt=null;try{alt=JSON.parse(lager.hol('entwurf'))}catch{}start(alt||{});empfaenger()}
+addEventListener('pageshow',e=>{if(e.persisted&&!gesendet){$('weiter').disabled=$('zurueck').disabled=false;$('weiter').textContent='Absenden'}});
+}
+</script></body></html>
