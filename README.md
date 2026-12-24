@@ -8,4 +8,4 @@ Online-Formular, das im Browser ein PDF im Aufbau der Papiervorlage erzeugt und 
 - `fonts.js`: Schrift Carlito (SIL Open Font License)
 - `jspdf.umd.min.js`: jsPDF 4.2.1 (MIT)
 
-Den Versand übernimmt eine Google-Web-App (Adresse in `VERSAND`), nur für den Probelauf. Vor dem Echtbetrieb ist er durch den Server der Schule zu ersetzen.
+Der Versand läuft über FormSubmit und ist nur für den Probelauf gedacht. Vor dem Echtbetrieb ist er durch den Server der Schule zu ersetzen.
