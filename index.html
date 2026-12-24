@@ -1,87 +1,133 @@
 <!DOCTYPE html>
 <html lang="de-AT"><head><meta charset="utf-8">
-<title>Probelauf Datenblatt Schuleinschreibung</title>
+<title>Datenblatt Schuleinschreibung</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15171c);--ink:light-dark(#16181d,#f0f1f4);--mute:light-dark(#555b67,#a9afbc);--line:light-dark(#8a909c,#737a88);--soft:light-dark(#e2e4e9,#2f333c);--act:light-dark(#1f3fae,#9db4ff);--on:light-dark(#fff,#10131a);--test:light-dark(#ffe27a,#5a4700);--err:light-dark(#b3201a,#ff9d94)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(andika-latin-400-normal.woff2)}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(andika-latin-700-normal.woff2)}
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(andika-latin-ext-400-normal.woff2);unicode-range:U+100-2BA}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(andika-latin-ext-700-normal.woff2);unicode-range:U+100-2BA}
+:root{color-scheme:only light;--kopf:#cbe5cd;--auf:#17191f;--bg:#f1f2f4;--block:#fff;--ink:#17191f;--mute:#555b67;--line:#858b98;--soft:#e1e3e8;--blau:#1c46b8;--blauzart:#e8eefc;--on:#fff;--err:#b3201a}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-#probe{background:var(--test);padding:10px 16px}
-#probe p{max-width:640px;margin:0 auto;font-size:15px}
-main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-.schule{text-align:center;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--ink)}.schule p{margin:0;font-size:15px}.schule .name{font-size:20px;font-weight:700;line-height:1.3}.schule .name span{white-space:nowrap}
-h1{font-size:26px;line-height:1.15;margin:2px 0 18px;text-wrap:balance}
-#stand{margin:0 0 6px;font-size:15px;color:var(--mute)}
-progress{width:100%;height:6px;appearance:none;border:0;border-radius:3px;background:var(--soft);overflow:hidden;display:block}
-progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress-value{background:var(--act)}progress::-moz-progress-bar{background:var(--act)}
-h2{font-size:21px;line-height:1.25;margin:24px 0 4px}h2:focus{outline:0}
-h3{font-size:17px;margin:32px 0 0;padding-top:20px;border-top:1px solid var(--soft)}
-.felder{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;margin-top:14px;align-items:end}
-.f{grid-column:1/-1;border:0;margin:0;padding:0}.f.halb{grid-column:auto}
-.l,legend{display:block;font-weight:600;font-size:15px;padding:0;margin-bottom:5px}
-.hilfe{display:block;color:var(--mute);font-size:14px;margin:-3px 0 6px}
-input:not([type=radio]):not([type=checkbox]),textarea{width:100%;min-height:46px;padding:10px 12px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;appearance:none;display:block;text-align:start}
-textarea{min-height:76px;resize:vertical}
-.opt{display:flex;flex-wrap:wrap;gap:8px}
-.opt label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 11px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
-.opt label:has(:checked){border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
-.opt input{width:19px;height:19px;margin:0;accent-color:var(--act)}
-:focus-visible{outline:3px solid var(--act);outline-offset:2px}
-.fehler{color:var(--err);font-size:14px;margin:5px 0 0}
-[aria-invalid=true]{border-color:var(--err)!important}
-.knopf{display:flex;gap:10px;margin-top:28px}
-button{font:inherit;font-weight:600;min-height:48px;padding:10px 20px;border-radius:6px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
-button.haupt{background:var(--act);border-color:var(--act);color:var(--on);flex:1}
-button:disabled{opacity:.55;cursor:default}
-#probe button{min-height:44px;padding:6px 14px;margin-top:8px;border-color:currentColor}
-dl{margin:10px 0 0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--soft)}
-dt{color:var(--mute);font-size:15px}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
-#meldung{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:6px}#meldung p{margin:0}#meldung button{margin-top:12px}
-#heute{margin:0;min-height:46px;padding:10px 0}
-#unter{display:block;width:100%;height:170px;background:#fff;border:1px solid var(--line);border-radius:6px;touch-action:none;cursor:crosshair}
-#versand ol{margin:14px 0 0;padding-left:22px}#versand li{margin:0 0 12px}#versand li>button,#versand li>a{margin-top:6px}
-#versand a.taste{display:inline-block;font-weight:600;min-height:48px;padding:11px 20px;border-radius:6px;border:1px solid var(--line);color:inherit;text-decoration:none}
-dialog{width:min(420px,calc(100vw - 32px));padding:20px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit}dialog::backdrop{background:#0008}dialog h2{margin:0}dialog p{margin:6px 0 14px}#versand dialog a.taste,dialog button{display:block;width:100%;margin-top:10px;text-align:center}
-
-#kopiert{white-space:nowrap}#empfaenger{overflow-wrap:anywhere}
-#uweg{margin-top:8px;min-height:44px;padding:6px 14px}
+html{scroll-padding:110px 0 24px;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Andika,system-ui,sans-serif;overflow-x:clip}
+p{margin:0}
+.w{max-width:680px;margin:0 auto;padding:0 16px}
+/* Hinweis Probelauf */
+#leiste{background:#17191f;color:#fff;font-size:14px;line-height:1.4}
+#leiste .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block:8px}
+#leiste p{flex:1 1 210px}
+#leiste button{font:inherit;color:#fff;background:none;border:1px solid #8b91a0;border-radius:8px;min-height:44px;padding:4px 14px;cursor:pointer}
+/* Kopf mit Stift */
+#kopf,#balken{background:var(--kopf);color:var(--auf)}
+#kopf .w{padding-top:12px}
+.schule{font-size:14px;line-height:1.4}
+h1{font-size:clamp(25px,7vw,34px);line-height:1.12;margin:8px 0 4px;text-wrap:balance}
+#kopf.klein h1,#kopf.klein .adr,#kopf.klein #vorab{display:none}#kopf.klein .w{padding-top:8px}
+/* Bleibt beim Scrollen oben */
+#balken{position:sticky;top:0;z-index:5;box-shadow:0 1px 0 #17191f2e}
+#balken .w{padding-top:7px;padding-bottom:8px}
+#stand{font-size:15px;line-height:1.35}
+#spur{position:relative;height:16px;margin-top:3px}
+#spur::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:#17191f45}
+#strich{position:absolute;left:0;top:6px;height:4px;border-radius:2px;background:#1c46b8;width:calc((100% - 69px)*var(--n));transition:width .45s}
+#stift{position:absolute;top:.5px;left:calc((100% - 69px)*var(--n) - 1px);width:69px;height:15px;transition:left .45s}
+/* Blöcke */
+main.w{padding-block:22px 48px}.schule b{white-space:nowrap}
+h2{font-size:25px;line-height:1.2;margin:0 0 4px}h2:focus,h3:focus{outline:0}
+.unter{color:var(--mute)}
+.block{background:var(--block);border-radius:12px;padding:18px 16px 20px;margin:14px 0 0;border:0}
+h3{font-size:19px;line-height:1.3;margin:0 0 14px}
+.felder{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;align-items:end}
+.f{grid-column:1/-1;border:0;margin:0;padding:0}.halb{grid-column:auto}
+.l,legend{display:block;font-size:15px;font-weight:700;line-height:1.35;padding:0;margin-bottom:5px}
+.l i{font-style:normal;font-weight:400;color:var(--mute);font-size:14px}
+.h{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin:-2px 0 6px}
+input.t,textarea{display:block;width:100%;min-height:48px;padding:9px 12px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;appearance:none;text-align:start}
+input::-webkit-date-and-time-value{text-align:start}
+textarea{min-height:78px;resize:vertical}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--b,110px),1fr));gap:8px}
+.opt label{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;min-height:48px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;cursor:pointer;line-height:1.25}
+.opt input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.opt label:has(:checked){background:var(--blauzart);border-color:var(--blau);box-shadow:inset 0 0 0 1px var(--blau);font-weight:700}
+.opt label:has(:checked)::before{content:"";flex:none;width:7px;height:13px;border:solid var(--blau);border-width:0 2.5px 2.5px 0;transform:rotate(42deg) translate(-1px,-2px)}
+.jn{display:grid;grid-template-columns:1fr 150px;gap:4px 14px;align-items:center}
+.jn legend{float:left;margin:0;grid-column:1}.jn .opt label{gap:4px;padding-inline:4px}.jn .opt{--b:50px;grid-column:2}.jn .h{margin:0;grid-column:1/-1}
+.jn+.jn,.trenn{border-top:1px solid var(--soft);padding-top:16px}
+.mehr{font:inherit;font-size:15px;color:var(--blau);background:none;border:0;padding:0;min-height:44px;text-align:start;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.mehr.f{margin-block:-10px}
+:focus-visible,.opt label:has(:focus-visible){outline:3px solid var(--blau);outline-offset:2px}
+.fehler{color:var(--err);font-size:14px;margin-top:5px}[aria-invalid=true]{border-color:var(--err)!important;box-shadow:inset 0 0 0 1px var(--err)}
+.nav{display:flex;gap:10px;margin-top:20px}
+.k{font:inherit;font-weight:700;min-height:52px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--block);color:inherit;cursor:pointer;line-height:1.25}
+.k.haupt{background:var(--blau);border-color:var(--blau);color:var(--on)}
+.nav .haupt{flex:1}.voll{width:100%}
+/* Prüfen */
+details{border-top:1px solid var(--soft)}details:last-of-type{border-bottom:1px solid var(--soft)}
+summary{display:flex;align-items:center;gap:10px;min-height:50px;cursor:pointer;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";margin-left:auto;margin-right:5px;width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+dl{margin:0}dl div{display:grid;grid-template-columns:2fr 3fr;gap:12px;padding:5px 0;line-height:1.4}dt{color:var(--mute);font-size:15px}dd{margin:0;overflow-wrap:anywhere}
+canvas{display:block;width:100%;height:170px;background:#fff;border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:crosshair}
+/* Versand */
+.pdf{display:flex;gap:14px;align-items:center}.pdf svg{flex:none;width:44px;height:56px}.pdf b{overflow-wrap:anywhere;line-height:1.3;display:block}
+.schritt{display:grid;grid-template-columns:36px 1fr;gap:0 12px}
+.nr{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--kopf);color:var(--auf);line-height:1}
+.schritt h3{margin:4px 0 4px}.schritt .k{margin-top:12px}
+.ok .nr{background:var(--blau);color:transparent;position:relative}.ok .nr::after{content:"";position:absolute;left:13px;top:7px;width:9px;height:17px;border:solid var(--on);border-width:0 3px 3px 0;transform:rotate(42deg)}
+.mail{margin-top:12px;border:1px solid var(--line);border-radius:8px;font-size:15px}.mail div{display:flex;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--soft);flex-wrap:wrap}.mail div:first-child{border:0}.mail span{color:var(--mute)}
+.mail em{font-style:normal;font-weight:700;background:var(--ink);color:var(--block);border-radius:6px;padding:3px 10px;font-size:14px}
+.adresse{font-weight:700;overflow-wrap:anywhere}
+.frage{background:var(--kopf);color:var(--auf)}.frage .k{background:transparent;border-color:#17191f;color:inherit}.frage .k.haupt{background:#17191f;color:#fff}.frage .nav{margin-top:14px;flex-wrap:wrap}
+dialog{width:min(420px,calc(100vw - 32px));padding:20px;border:0;border-radius:12px;background:var(--block);color:inherit}dialog::backdrop{background:#000a}dialog .k{display:grid;place-items:center;text-align:center;text-decoration:none;width:100%;margin-top:10px}dialog h3{margin-bottom:6px}
+/* Fertig */
+#fertig{background:var(--kopf);color:var(--auf)}
+#fertig .w{padding-top:18px;padding-bottom:34px}
+#fertig svg{display:block;overflow:visible;width:min(270px,68vw);margin:30px 0 8px}
+#fertig h2{font-size:clamp(34px,9.6vw,46px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+#fertig p{font-size:17px;max-width:34em}#fertig .zu{font-weight:700;margin-top:12px;font-size:19px;line-height:1.4}
+.liste{margin:0;padding:0;list-style:none}.liste li{padding:9px 0;border-top:1px solid var(--soft)}
+@media(min-width:620px){.block{padding:22px 24px 26px}.w{padding-inline:24px}main.w{padding-top:28px}h2{font-size:29px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div id="probe"><p><strong>Probelauf.</strong> Bitte nur erfundene Daten eingeben. Sie senden das PDF selbst aus Ihrer E-Mail-App an die Testadresse, nicht an die Schule.<br><button type="button" id="fuellen">Testdaten einsetzen</button></p></div>
-<main>
-<header class="schule"><p>Pflichtschulcluster</p><p class="name"><span>VS Angerberg</span>, <span>VS Mariastein</span></p><p>Linden 7, 6320 Angerberg</p></header>
-<h1>Datenblatt zur Schuleinschreibung</h1>
-<form id="form" novalidate autocomplete="off">
-<p id="stand"></p><progress id="balken" max="6" value="1" aria-labelledby="stand"></progress>
-<div id="schritte"></div>
-<section id="pruefen" hidden><h2 tabindex="-1">Angaben prüfen und unterschreiben</h2><div id="liste"></div>
-<h3>Unterschrift</h3>
-<div class="felder"><div class="f halb" id="ortfeld"><label class="l" for="ortunter">Ort (Pflichtfeld)</label><input id="ortunter"></div>
-<div class="f halb"><span class="l">Datum</span><p id="heute"></p></div>
-<div class="f" id="ufeld"><span class="l" id="utext">Unterschrift (Pflichtfeld)</span><span class="hilfe">Mit dem Finger oder mit gedrückter Maustaste im weißen Feld schreiben.</span>
-<canvas id="unter" role="img" aria-labelledby="utext" tabindex="-1"></canvas><button type="button" id="uweg">Unterschrift löschen</button></div></div>
-<p>Kopien der Dokumente geben Sie bitte Ihrem Kind mit oder bringen sie zum Einschreibetermin.</p></section>
-<div class="knopf" id="nav"><button type="button" id="zurueck">Zurück</button><button type="submit" class="haupt" id="weiter">Weiter</button></div>
-</form>
-<section id="versand" hidden><h2 tabindex="-1">Mit Ihrer E-Mail senden</h2>
-<p>Das Datenblatt ist als PDF fertig. Sie schicken es jetzt aus Ihrer eigenen E-Mail-App.</p>
-<div id="handy"><ol><li id="schritt-adresse">Adresse der Schule kopieren.<br><strong id="empfaenger"></strong><br><button type="button" id="kopieren">Adresse kopieren</button> <span id="kopiert" role="status"></span></li>
-<li>Auf „E-Mail versenden“ tippen und Ihre E-Mail-App auswählen. Das PDF hängt schon an.<br><button type="button" class="haupt" id="teilen">E-Mail versenden</button></li>
-<li><span id="ansatz">In der E-Mail zweimal ins Feld „An“ tippen und „Einsetzen“ wählen.</span> Dann auf „Senden“ tippen.</li></ol></div>
-<div id="computer"><ol><li>PDF speichern.<br><button type="button" id="speichern">PDF speichern</button></li>
-<li>E-Mail öffnen und auswählen, womit Sie senden. Empfänger, Betreff und Text stehen schon drinnen.<br><button type="button" class="haupt" id="mailen">E-Mail versenden</button></li>
-<li>In der E-Mail das gespeicherte PDF anhängen (Büroklammer) und auf „Senden“ tippen.</li></ol></div>
-<dialog id="womit" aria-labelledby="womit-t"><h2 id="womit-t">Mit welcher E-Mail möchten Sie senden?</h2>
-<p>Haben Sie dort mehrere Adressen, wählen Sie die richtige in der E-Mail bei „Von“.</p>
-<a class="taste" id="gmail">Gmail</a><a class="taste" id="outlook">Outlook</a><a class="taste" id="andere">Standard-App für E-Mails</a>
-<button type="button" id="womit-zu">Abbrechen</button></dialog>
-<p id="vhinweis" role="status"></p>
-<div class="knopf"><button type="button" id="aendern">Angaben ändern</button><button type="button" id="fertig">Ich habe die E-Mail gesendet</button></div></section>
-<div id="meldung" role="status" hidden><p id="mtext"></p></div>
+<div id="leiste"><div class="w"><p><b>Probelauf.</b> Bitte nur erfundene Daten eingeben. Ihre E-Mail geht an eine Testadresse, nicht an die Schule.</p><button type="button" id="fuellen">Testdaten einsetzen</button></div></div>
+
+<header id="kopf"><div class="w">
+<p class="schule">Pflichtschulcluster <b>VS Angerberg, VS Mariastein</b><span class="adr"><br>Linden 7, 6320 Angerberg</span></p>
+<h1>Datenblatt zur Schuleinschreibung</h1><p id="vorab">Halten Sie bitte die e-card Ihres Kindes bereit.</p>
+</div></header>
+<div id="balken"><div class="w"><p id="stand" role="status"></p>
+<div id="spur" aria-hidden="true"><div id="strich"></div><svg id="stift" viewBox="0 0 92 20"><path d="M0 10 6 7.6v4.8z" fill="#1c46b8"/><path d="M6 7.6 24 1v18L6 12.4z" fill="#f3d3a4"/><path d="M6 12.4 24 13v6z" fill="#dcb27a"/><path d="M24 1h56v6H24z" fill="#5c82ea"/><path d="M24 7h56v6H24z" fill="#1c46b8"/><path d="M24 13h56v6H24z" fill="#123080"/><path d="M80 1h9a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-9z" fill="#17191f"/></svg></div>
+</div></div>
+
+<main class="w" id="haupt">
+<form id="form" novalidate autocomplete="off"><div id="seiten"></div>
+<section id="pruefen" hidden><h2 tabindex="-1">Prüfen und unterschreiben</h2>
+<div class="block"><h3>Ihre Angaben</h3><div id="liste"></div></div>
+<div class="block"><h3>Unterschrift</h3><div class="felder" style="align-items:start">
+<div class="f halb" id="ortfeld"><label class="l" for="ortunter">Ort <i>Pflichtfeld</i></label><input class="t" id="ortunter"></div>
+<div class="f halb"><span class="l">Datum</span><p id="heute" style="min-height:48px;padding:10px 0"></p></div>
+<div class="f" id="ufeld"><span class="l" id="utext">Unterschrift <i>Pflichtfeld</i></span><span class="h">Mit dem Finger oder mit gedrückter Maustaste ins weiße Feld schreiben.</span><canvas id="unter" role="img" aria-labelledby="utext" tabindex="-1"></canvas><button type="button" class="mehr" id="uweg">Unterschrift löschen</button></div>
+</div></div></section>
+<div class="nav"><button type="button" class="k" id="zurueck">Zurück</button><button class="k haupt" id="weiter">Weiter</button></div><p id="meldung" class="fehler" role="alert"></p></form>
+
+<section id="versand" hidden><h2 tabindex="-1">Mit Ihrer E-Mail senden</h2><p class="unter">Das Datenblatt ist fertig. Sie schicken es jetzt aus Ihrer eigenen E-Mail an die Schule.</p>
+<div class="block pdf"><svg viewBox="0 0 44 56" aria-hidden="true"><path d="M1 1h30l12 12v42H1z" fill="#fff" stroke="#17191f" stroke-width="1.5"/><path d="M31 1v12h12" fill="#a9d3ae" stroke="#17191f" stroke-width="1.5"/><path d="M8 21h28M8 28h28M8 35h18" stroke="#858b98" stroke-width="2"/><path d="M9 47c4-7 5-6 5-1s4-6 6-4 2 4 7 0" fill="none" stroke="#1c46b8" stroke-width="2" stroke-linecap="round"/></svg><div><b id="datei"></b><span class="unter">Ihr Datenblatt als PDF, unterschrieben</span></div></div>
+<div id="wege"></div>
+<p id="vhinweis" role="status" style="margin-top:14px"></p>
+<div class="block frage" id="frage" hidden><h3 tabindex="-1" style="margin-bottom:4px">Haben Sie die E-Mail abgeschickt?</h3><p>Das kann diese Seite nicht selbst erkennen.</p><div class="nav"><button type="button" class="k haupt" id="ja">Ja, abgeschickt</button><button type="button" class="k" id="nein">Noch nicht</button></div></div>
+<div class="nav"><button type="button" class="k" id="aendern">Angaben ändern</button></div></section>
 </main>
+
+<section id="fertigseite" hidden><div id="fertig"><div class="w"><p class="schule" style="font-size:15px">Pflichtschulcluster <b>VS Angerberg, VS Mariastein</b></p>
+<svg viewBox="0 0 270 150" aria-hidden="true"><path d="M8 84c14 14 27 32 36 55C66 92 96 55 146 22" fill="none" stroke="#1c46b8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(143 24) rotate(-14) scale(1.35)"><path d="M0 0 6-2.4v4.8z" fill="#1c46b8"/><path d="M6-2.4 24-9V9L6 2.4z" fill="#f3d3a4"/><path d="M6 2.4 24 3v6z" fill="#dcb27a"/><path d="M24-9h52v6H24z" fill="#5c82ea"/><path d="M24-3h52v6H24z" fill="#1c46b8"/><path d="M24 3h52v6H24z" fill="#123080"/><path d="M76-9h9a3 3 0 0 1 3 3V6a3 3 0 0 1-3 3h-9z" fill="#17191f"/></g></svg>
+<h2 tabindex="-1">Danke, alles erledigt</h2><p>Sie haben bestätigt, dass die E-Mail mit dem Datenblatt abgeschickt ist. Ihre Angaben wurden aus diesem Browser gelöscht.</p><p class="zu">Sie können den Browser jetzt schließen.</p></div></div>
+<div class="w"><div class="block" style="margin-block:22px 48px"><h3>Bitte Ihrem Kind in Kopie mitgeben</h3><ul class="liste"><li>Geburtsurkunde des Kindes</li><li>Staatsbürgerschaftsnachweis</li><li>e-card, Vorder- und Rückseite</li><li>Elternfragebogen für die Schulärztin</li><li>Nachweis des Religionsbekenntnisses, zum Beispiel Taufschein</li><li>falls erforderlich: Nachweis der Obsorgeberechtigung</li></ul></div></div></section>
+
+<dialog id="womit" aria-labelledby="womit-t"><h3 id="womit-t">Womit möchten Sie senden?</h3><p>Haben Sie dort mehrere Adressen, wählen Sie die richtige in der E-Mail bei „Von“.</p>
+<a class="k" id="gmail">Gmail</a><a class="k" id="outlook">Outlook</a><a class="k" id="andere">Standard-App für E-Mails</a><button type="button" class="k" id="womit-zu">Abbrechen</button></dialog>
 <script src="jspdf.umd.min.js"></script><script src="fonts.js"></script><script src="vorlage.js"></script><script src="datenblatt.js"></script>
 <script>
 {
@@ -90,38 +136,55 @@ const AN=(()=>{try{const a=atob(location.hash.match(/^#(?:mail|an)=([\w-]+)$/)[1
 const lager={hol(k){try{return sessionStorage.getItem(k)}catch{return null}},setz(k,v){try{sessionStorage.setItem(k,v)}catch{}},weg(k){try{sessionStorage.removeItem(k)}catch{}}};
 const {SCHRITTE,TESTDATEN,pdf,dateiname,datum}=Datenblatt,$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const FELDER=SCHRITTE.flatMap(s=>s.gruppen.flatMap(g=>g.felder));
-let striche=[],strich=null;
-let schritt=0,gesendet=false;
+const felder=s=>s.gruppen.flatMap(g=>g.felder),FELDER=SCHRITTE.flatMap(felder);
+const NAMEN=[...SCHRITTE.map(s=>s.kurz),'Unterschrift'],LETZTE=SCHRITTE.length,VERSAND=LETZTE+1,FERTIG=LETZTE+2;
+
+// Formular aufbauen
 const kl={text:'',tel:'type="tel" inputmode="tel"',email:'type="email" inputmode="email"',datum:'type="date" max="2100-12-31"',svnr:'inputmode="numeric" maxlength="12"'};
 const feld=f=>{
-  const h=f.hilfe?`<span class="hilfe" id="${f.id}-h">${esc(f.hilfe)}</span>`:'',b=f.hilfe?` aria-describedby="${f.id}-h"`:'',st=f.pflicht?' (Pflichtfeld)':'';
-  if(f.opt)return `<fieldset class="f" data-f="${f.id}"${b}><legend>${esc(f.label)}</legend>${h}<div class="opt">${f.opt.map((o,i)=>`<label><input type="${f.typ==='mehrfach'?'checkbox':'radio'}" name="${f.id}" id="${f.id}-${i}x" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></fieldset>`;
-  const e=f.typ==='lang'?`<textarea id="${f.id}" rows="2"${b}></textarea>`:`<input id="${f.id}"${b} ${f.typ==='zahl'?`type="number" inputmode="numeric" min="0" max="${f.max}"`:kl[f.typ]}>`;
-  return `<div class="f${f.halb?' halb':''}" data-f="${f.id}"><label class="l" for="${f.id}">${esc(f.label)}${st}</label>${h}${e}</div>`};
-$('schritte').innerHTML=SCHRITTE.map(s=>`<section hidden><h2 tabindex="-1">${esc(s.titel)}</h2>${s.text?`<p>${esc(s.text)}</p>`:''}${s.gruppen.map(g=>`${g.titel?`<h3>${esc(g.titel)}</h3>`:''}<div class="felder">${g.felder.map(feld).join('')}</div>`).join('')}</section>`).join('');
-const seiten=[...$('schritte').children,$('pruefen')];
+  const h=f.hilfe?`<span class="h" id="${f.id}-h">${esc(f.hilfe)}</span>`:'',b=f.hilfe?` aria-describedby="${f.id}-h"`:'';
+  if(f.opt)return `<fieldset class="f${f.jn?' jn':''}${f.trenn?' trenn':''}" data-f="${f.id}"${b}><legend${f.still?' hidden':''}>${esc(f.label)}</legend>${f.jn?'':h}<div class="opt"${f.breite?` style="--b:${f.breite}"`:''}>${f.opt.map((o,i)=>`<label><input type="${f.typ==='mehrfach'?'checkbox':'radio'}" name="${f.id}" id="${f.id}-${i}x" value="${esc(o)}">${esc(o)}</label>`).join('')}</div>${f.jn?h:''}</fieldset>`;
+  const e=f.typ==='lang'?`<textarea id="${f.id}" rows="2"${b}></textarea>`:`<input class="t" id="${f.id}"${b} ${f.typ==='zahl'?`type="number" inputmode="numeric" min="0" max="${f.max}"`:kl[f.typ]}>`;
+  return `${f.mehr?`<button type="button" class="mehr f" data-auf="${f.id}">${esc(f.mehr)}</button>`:''}<div class="f${f.halb?' halb':''}" data-f="${f.id}"><label class="l" for="${f.id}">${esc(f.label)}${f.pflicht?' <i>Pflichtfeld</i>':''}</label>${h}${e}${f.weg?`<button type="button" class="mehr" data-zu="${f.id}">${esc(f.weg)}</button>`:''}</div>`};
+$('seiten').innerHTML=SCHRITTE.map(s=>`<section hidden><h2 tabindex="-1">${esc(s.titel)}</h2>${s.text?`<p class="unter">${esc(s.text)}</p>`:''}${s.gruppen.map(g=>`<div class="block"><h3>${esc(g.titel)}</h3><div class="felder">${g.felder.map(feld).join('')}</div></div>`).join('')}</section>`).join('');
+const seiten=[...$('seiten').children,$('pruefen')],box=id=>document.querySelector(`[data-f="${id}"]`);
+
+// Angaben lesen und setzen
 const roh=f=>{if(!f.opt)return $(f.id).value.trim();const a=[...document.querySelectorAll(`[name="${f.id}"]:checked`)].map(e=>e.value);return f.typ==='mehrfach'?a:a[0]||''};
 const sichtbar=f=>!f.wenn||[].concat(roh(FELDER.find(x=>x.id===f.wenn[0]))).includes(f.wenn[1]);
+const offen=new Set;
+const bedingt=()=>{for(const f of FELDER){if(f.wenn)box(f.id).hidden=!sichtbar(f);
+  if(f.mehr){const auf=offen.has(f.id)||!!roh(f)||$(f.id).validity.badInput;box(f.id).hidden=!auf;document.querySelector(`[data-auf="${f.id}"]`).hidden=auf}}};
 const daten=()=>Object.assign({ortunter:$('ortunter').value.trim()},Object.fromEntries(FELDER.filter(sichtbar).map(f=>[f.id,roh(f)])));
-const setzen=d=>{for(const f of FELDER){const w=d[f.id]??'';if(f.opt)document.querySelectorAll(`[name="${f.id}"]`).forEach(e=>e.checked=[].concat(w).includes(e.value));else $(f.id).value=w}$('ortunter').value=d.ortunter||'';bedingt()};
-const bedingt=()=>FELDER.filter(f=>f.wenn).forEach(f=>document.querySelector(`[data-f="${f.id}"]`).hidden=!sichtbar(f));
+const setzen=d=>{offen.clear();for(const f of FELDER){const w=d[f.id]??'';if(f.opt)document.querySelectorAll(`[name="${f.id}"]`).forEach(e=>e.checked=[].concat(w).includes(e.value));else $(f.id).value=w}$('ortunter').value=d.ortunter||'';bedingt()};
+
+// Prüfen
 const pruefe=f=>{const w=roh(f),e=$(f.id);
   if(!sichtbar(f)||f.opt)return'';
   if(e.validity.badInput)return f.typ==='datum'?'Bitte das Datum vollständig eingeben.':'Bitte eine Zahl eingeben.';
-  if(!w)return f.pflicht?'Bitte ausfüllen.':'';
+  if(!w)return f.pflicht?'Bitte ausfüllen.':f.weg&&offen.has(f.id)?'Bitte die Adresse eingeben oder „Doch dieselbe Adresse“ antippen.':'';
   if(f.typ==='svnr'&&!/^\d{4} ?\d{6}$/.test(w))return'Die Nummer hat 10 Ziffern, zum Beispiel 1234 010120.';
   if(f.typ==='email'&&!e.validity.valid)return'Bitte die E-Mail-Adresse prüfen, zum Beispiel name@example.com.';
   if(f.typ==='zahl'&&!e.validity.valid)return`Bitte eine ganze Zahl von 0 bis ${f.max} eingeben.`;
   if(f.typ==='datum'&&f.id!=='pflicht'&&new Date(w)>new Date())return'Das Datum liegt in der Zukunft.';
   return''};
-const melde=(f,t)=>{const box=document.querySelector(`[data-f="${f.id}"]`),e=$(f.id);box.querySelector('.fehler')?.remove();if(!e)return;
-  e.toggleAttribute('aria-invalid',false);if(t){e.setAttribute('aria-invalid','true');const p=document.createElement('p');p.className='fehler';p.textContent=t;box.append(p)}};
-const zeige=(n,fokus=true)=>{schritt=n;seiten.forEach((s,i)=>s.hidden=i!==n);const letzte=n===seiten.length-1;
-  $('stand').textContent=`Schritt ${n+1} von ${seiten.length}`;$('balken').value=n+1;$('zurueck').hidden=n===0;$('weiter').textContent=letzte?'Weiter zum Versand':'Weiter';$('meldung').hidden=true;
-  if(letzte){uebersicht();$('heute').textContent=new Date().toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'})}if(fokus){scrollTo(0,0);seiten[n].querySelector('h2').focus({preventScroll:true})}};
-const uebersicht=()=>{const d=daten();$('liste').innerHTML=SCHRITTE.map(s=>`<h3>${esc(s.titel)}</h3>`+s.gruppen.map(g=>{const z=g.felder.filter(f=>[].concat(d[f.id]??'').join(''));return z.length?`<dl>${g.titel?`<div><dt><strong>${esc(g.titel)}</strong></dt><dd></dd></div>`:''}${z.map(f=>`<div><dt>${esc(f.label)}</dt><dd>${esc(f.typ==='datum'?datum(d[f.id]):[].concat(d[f.id]).join(', '))}</dd></div>`).join('')}</dl>`:''}).join('')).join('')};
-const sag=t=>{$('meldung').hidden=false;$('mtext').textContent=t};
+const hinweis=(b,t,e)=>{b.querySelector('.fehler')?.remove();e?.removeAttribute('aria-invalid');
+  if(t){e?.setAttribute('aria-invalid','true');const p=document.createElement('p');p.className='fehler';p.textContent=t;b.append(p)}};
+const melde=(f,t)=>hinweis(box(f.id),t,$(f.id));
+
+// Seiten wechseln: 0 bis LETZTE Formular, dann Versand und Abschluss
+let schritt=0,gesendet=false,striche=[],strich=null;
+const zeige=(n,fokus=true)=>{schritt=n;const form=n<=LETZTE;
+  $('form').hidden=!form;$('versand').hidden=n!==VERSAND;$('haupt').hidden=$('kopf').hidden=$('balken').hidden=n===FERTIG;$('fertigseite').hidden=n!==FERTIG;
+  seiten.forEach((s,i)=>s.hidden=i!==n);$('kopf').className=n?'klein':'';
+  $('stand').innerHTML=`Schritt ${n+1} von ${VERSAND+1}: <b>${esc(NAMEN[n]||'Senden')}</b>`;$('balken').style.setProperty('--n',(n+1)/(VERSAND+1));
+  $('zurueck').hidden=!n;$('weiter').textContent=n===LETZTE?'Weiter zum Versand':'Weiter: '+NAMEN[n+1];$('meldung').textContent='';
+  if(n===LETZTE){uebersicht();$('heute').textContent=new Date().toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'})}
+  if(fokus){scrollTo(0,0);(form?seiten[n]:$(n===VERSAND?'versand':'fertigseite')).querySelector('h2').focus({preventScroll:true})}};
+const uebersicht=()=>{const d=daten(),auf=[...$('liste').querySelectorAll('details')].map(e=>e.open);
+  $('liste').innerHTML=SCHRITTE.map((s,i)=>`<details${auf[i]?' open':''}><summary>${esc(s.kurz)}</summary>${s.gruppen.map(g=>{const z=g.felder.filter(f=>[].concat(d[f.id]??'').join(''));return z.length?`<dl>${z.map(f=>`<div><dt>${esc(/^(Mutter|Vater)$/.test(g.titel)&&!/adr$/.test(f.id)?g.titel+': '+f.label:f.label)}</dt><dd>${esc(f.typ==='datum'?datum(d[f.id]):[].concat(d[f.id]).join(', '))}</dd></div>`).join('')}</dl>`:''}).join('')}<button type="button" class="mehr" data-geh="${i}">${esc(s.kurz)} ändern</button></details>`).join('')};
+
+// Unterschrift
 const cv=$('unter'),cx=cv.getContext('2d');
 const linie=()=>{const k=devicePixelRatio||1,b=cv.clientWidth,h=cv.clientHeight;if(!b)return;
   if(cv.width!==Math.round(b*k)){cv.width=Math.round(b*k);cv.height=Math.round(h*k)}
@@ -129,13 +192,14 @@ const linie=()=>{const k=devicePixelRatio||1,b=cv.clientWidth,h=cv.clientHeight;
   for(const s of striche){cx.beginPath();cx.moveTo(...s[0]);if(s.length===1)cx.lineTo(s[0][0]+.1,s[0][1]);for(const p of s.slice(1))cx.lineTo(...p);cx.stroke()}};
 const punkt=e=>{const r=cv.getBoundingClientRect();return[+(Math.max(0,Math.min(r.width,e.clientX-r.left-1))).toFixed(1),+(Math.max(0,Math.min(r.height,e.clientY-r.top-1))).toFixed(1)]};
 const uloeschen=()=>{striche=[];strich=null;linie()};
-cv.addEventListener('pointerdown',e=>{if(strich||e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);strich={id:e.pointerId,p:[punkt(e)]};striche.push(strich.p);hinweis('ufeld','');linie()});
+cv.addEventListener('pointerdown',e=>{if(strich||e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);strich={id:e.pointerId,p:[punkt(e)]};striche.push(strich.p);hinweis($('ufeld'),'');linie()});
 cv.addEventListener('pointermove',e=>{if(strich?.id!==e.pointerId)return;for(const x of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])strich.p.push(punkt(x));linie()});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(strich?.id===e.pointerId)strich=null});
-$('uweg').onclick=uloeschen;new ResizeObserver(linie).observe(cv);
-const hinweis=(id,t)=>{const b=$(id);b.querySelector('.fehler')?.remove();if(t){const p=document.createElement('p');p.className='fehler';p.textContent=t;b.append(p)}};
+$('ortunter').addEventListener('input',()=>hinweis($('ortfeld'),'',$('ortunter')));$('uweg').onclick=uloeschen;new ResizeObserver(linie).observe(cv);
 // Ein Strich muss eine erkennbare Größe haben, ein versehentlicher Punkt zählt nicht.
 const unterschrieben=()=>{const p=striche.flat();return p.length>5&&Math.max(...p.map(q=>q[0]))-Math.min(...p.map(q=>q[0]))>30};
+
+// Versand
 const betreff=d=>`Schuleinschreibung: ${d.nachname} ${d.vorname}`.replace(/\s+/g,' ').trim();
 const brief=d=>`Sehr geehrte Volksschule Angerberg,\r\n\r\nhiermit übermittle ich Ihnen das Datenblatt meines Kindes ${d.vorname} ${d.nachname}.\r\n\r\nMit freundlichen Grüßen`;
 // Links, die die gewählte E-Mail-App mit ausgefüllter Nachricht öffnen: am Handy die App, am Computer die Webseite des Anbieters.
@@ -144,48 +208,79 @@ const womit=(an,titel,text)=>{
   if(/Android/.test(ua)){const app=p=>`intent:${an}?${q}#Intent;scheme=mailto;action=android.intent.action.SENDTO;package=${p};end`;return{gmail:app('com.google.android.gm'),outlook:app('com.microsoft.office.outlook'),andere}}
   if(/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)return{gmail:`googlegmail:///co?to=${e(an)}&${q}`,outlook:`ms-outlook://compose?to=${e(an)}&${q}`,andere};
   return{gmail:`https://mail.google.com/mail/?view=cm&fs=1&to=${e(an)}&su=${e(titel)}&body=${e(text)}`,outlook:`https://outlook.live.com/mail/0/deeplink/compose?to=${e(an)}&${q}`,andere}};
-function versand(d,doc){
-  const text=brief(d),datei=new File([doc.output('blob')],dateiname(d),{type:'application/pdf'}),handy=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare?.({files:[datei]});
+const sagv=t=>{$('vhinweis').textContent=t};
+const taste=(id,t)=>`<button type="button" class="k voll" id="${id}">${t}</button>`;
+const mail=(an,anhang)=>`<div class="mail" aria-hidden="true"><div><span>An</span>${an}</div><div><span>Anhang</span>${anhang}</div></div>`;
+// Der nächste Schritt bekommt den blauen Knopf, erledigte ein Häkchen.
+const stufe=n=>[...$('wege').children].forEach((b,i)=>{b.classList.toggle('ok',i<n);b.querySelector('.k')?.classList.toggle('haupt',i===n)});
+const wege=a=>{$('wege').innerHTML=a.map(([t,x],i)=>`<div class="block schritt"><span class="nr">${i+1}</span><div><h3>${t}</h3>${x}</div></div>`).join('');stufe(0)};
+function versand(d,doc,zurueck){
+  const text=brief(d),datei=new File([doc.output('blob')],dateiname(d),{type:'application/pdf'});
+  // Ob die E-Mail wirklich abgeschickt wurde, kann die Seite nicht erkennen. Deshalb fragt sie danach.
+  const frage=()=>{$('frage').hidden=false;lager.setz('entwurf',JSON.stringify({d,n:LETZTE,u:striche,gefragt:1}))};
+  const hin=()=>{$('frage').scrollIntoView({block:'center'});$('frage').querySelector('h3').focus({preventScroll:true})};
+  $('datei').textContent=dateiname(d);$('frage').hidden=true;sagv('');
+  const computer=()=>{
+    wege([['PDF speichern',taste('speichern','PDF speichern')],
+      ['E-Mail öffnen',`<p>${AN?'Empfänger, Betreff':'Betreff'} und Text stehen schon drinnen.</p>${taste('mailen','E-Mail versenden')}`],
+      ['PDF anhängen und senden',`<p>In der E-Mail ${AN?'':'bei „An“ die Testadresse eintragen, '}das gespeicherte PDF mit der Büroklammer anhängen und auf „Senden“ tippen.</p>${mail(esc(AN),'<em>PDF anhängen</em>')}`]]);
+    $('speichern').onclick=()=>{doc.save(dateiname(d));$('speichern').textContent='PDF noch einmal speichern';stufe(1)};
+    const post=womit(AN,betreff(d),text);
+    for(const n of['gmail','outlook','andere']){const a=$(n);a.href=post[n];const web=post[n].startsWith('https:');a.target=web?'_blank':'';a.rel=web?'noopener':'';
+      a.onclick=()=>{$('womit').close();stufe(2);frage();sagv(n==='andere'?'':'Hat sich nichts geöffnet? Dann tippen Sie noch einmal auf „E-Mail versenden“ und wählen „Standard-App für E-Mails“.')}}
+    $('mailen').onclick=()=>$('womit').showModal();$('womit-zu').onclick=()=>$('womit').close();
+    $('nein').onclick=()=>{$('frage').hidden=true;stufe(1);$('mailen').scrollIntoView({block:'center'})}};
   // Am Handy nimmt die E-Mail-App das PDF über das Teilen-Menü mit. Eine Empfängeradresse lässt sich dort nicht übergeben, dafür gibt es den Knopf „Adresse kopieren“.
-  $('handy').hidden=!handy;$('computer').hidden=handy;$('empfaenger').textContent=AN;$('kopiert').textContent='';$('schritt-adresse').hidden=!AN;if(!AN)$('ansatz').textContent='In der E-Mail bei „An“ die Testadresse eintragen.';
-  const sagv=t=>{$('vhinweis').textContent=t};sagv('');
-  $('kopieren').onclick=()=>(navigator.clipboard?.writeText(AN)??Promise.reject()).then(()=>{$('kopiert').textContent='Kopiert'},()=>{$('kopiert').textContent='';sagv('Die Adresse ließ sich nicht kopieren. Bitte tippen Sie sie bei „An“ ein.')});
-  // Das Teilen muss direkt im Antippen starten, sonst blockiert Safari es.
-  $('teilen').onclick=()=>{sagv('');
-    // Auch hier kopieren, falls jemand den Knopf „Adresse kopieren“ auslässt.
-    if(AN)navigator.clipboard?.writeText(AN).catch(()=>{});
-    navigator.share({files:[datei],title:betreff(d),text}).catch(e=>{if(e.name!=='AbortError'){$('handy').hidden=true;$('computer').hidden=false;sagv('Die Auswahl ließ sich nicht öffnen. Bitte gehen Sie so vor wie oben beschrieben.')}})};
-  $('speichern').onclick=()=>doc.save(dateiname(d));
-  const post=womit(AN,betreff(d),text);
-  for(const n of['gmail','outlook','andere']){const a=$(n);a.href=post[n];const web=post[n].startsWith('https:');a.target=web?'_blank':'';a.rel=web?'noopener':'';
-    a.onclick=()=>{$('womit').close();sagv(n==='andere'?'':'Hat sich nichts geöffnet? Dann tippen Sie noch einmal auf „E-Mail versenden“ und wählen „Standard-App für E-Mails“.')}}
-  $('mailen').onclick=()=>$('womit').showModal();$('womit-zu').onclick=()=>$('womit').close();
-  $('form').hidden=true;$('versand').hidden=false;scrollTo(0,0);$('versand').querySelector('h2').focus({preventScroll:true});
+  const handy=()=>{const k=AN?1:0;
+    wege([...(AN?[['Adresse kopieren',`<p class="adresse">${esc(AN)}</p>${taste('kopieren','Adresse kopieren')}`]]:[]),
+      ['E-Mail öffnen',`<p>Ihre E-Mail-App auswählen. Das PDF hängt schon an.</p>${taste('teilen','E-Mail versenden')}`],
+      AN?['Adresse einsetzen und senden',`<p>Zweimal ins Feld „An“ tippen, „Einsetzen“ wählen und dann auf „Senden“ tippen.</p>${mail('<em>Einsetzen</em>','PDF ist schon dabei')}`]
+        :['Adresse eintragen und senden','<p>Bei „An“ die Testadresse eintragen und dann auf „Senden“ tippen.</p>']]);
+    if(AN)$('kopieren').onclick=()=>{sagv('');(navigator.clipboard?.writeText(AN)??Promise.reject()).then(()=>{$('kopieren').textContent='Adresse ist kopiert';stufe(k)},()=>{stufe(k);sagv('Die Adresse ließ sich nicht kopieren. Bitte tippen Sie sie bei „An“ ein.')})};
+    // Das Teilen muss direkt im Antippen starten, sonst blockiert Safari es.
+    $('teilen').onclick=()=>{sagv('');
+      // Auch hier kopieren, falls jemand den Knopf „Adresse kopieren“ auslässt.
+      if(AN)navigator.clipboard?.writeText(AN).catch(()=>{});
+      navigator.share({files:[datei],title:betreff(d),text}).then(()=>{stufe(k+1);hin()},e=>{if(e.name!=='AbortError'){$('frage').hidden=true;computer();sagv('Die Auswahl ließ sich nicht öffnen. Bitte gehen Sie so vor wie oben beschrieben.')}});
+      // Manche E-Mail-Apps melden auch nach dem Senden einen Abbruch, darum erscheint die Frage immer.
+      frage()};
+    $('nein').onclick=()=>{$('frage').hidden=true;stufe(k);$('teilen').scrollIntoView({block:'center'})}};
+  const amHandy=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare?.({files:[datei]});
+  amHandy?handy():computer();
+  zeige(VERSAND);
+  // Nach der Rückkehr aus der E-Mail-App kann der Browser die Seite neu geladen haben.
+  if(zurueck){stufe(amHandy&&!AN?1:2);frage();hin()}
 }
-$('aendern').onclick=()=>{$('versand').hidden=true;$('form').hidden=false;zeige(seiten.length-1)};
-$('fertig').onclick=()=>{gesendet=true;lager.weg('entwurf');$('versand').hidden=true;$('fuellen').hidden=true;sag('Danke. Ihre Angaben wurden aus diesem Browser gelöscht. Sie können die Seite jetzt schließen.')};
-function senden(){
+$('aendern').onclick=()=>zeige(LETZTE);
+$('ja').onclick=()=>{gesendet=true;lager.weg('entwurf');setzen({});uloeschen();$('liste').textContent='';$('fuellen').hidden=true;zeige(FERTIG)};
+function senden(zurueck){
   if(gesendet)return;
-  const o=$('ortunter').value.trim(),u=unterschrieben();hinweis('ortfeld',o?'':'Bitte den Ort eingeben.');hinweis('ufeld',u?'':'Bitte unterschreiben.');
+  const o=$('ortunter').value.trim(),u=unterschrieben();hinweis($('ortfeld'),o?'':'Bitte den Ort eingeben.',$('ortunter'));hinweis($('ufeld'),u?'':'Bitte unterschreiben.');
   if(!o){$('ortunter').focus();return}if(!u){cv.scrollIntoView({block:'center'});return}
   try{const d=daten();
     // Damit die Angaben erhalten bleiben, wenn der Browser die Seite beim Wechsel in die E-Mail-App neu lädt.
-    lager.setz('entwurf',JSON.stringify({d,n:schritt,u:striche}));
-    versand(d,pdf(d,{jsPDF:jspdf.jsPDF,fonts:PDF_FONTS,vorlage:VORLAGE,unterschrift:{striche}}));
-  }catch(e){sag('Das PDF ließ sich nicht erstellen. '+e.message)}
+    lager.setz('entwurf',JSON.stringify({d,n:LETZTE,u:striche}));
+    versand(d,pdf(d,{jsPDF:jspdf.jsPDF,fonts:PDF_FONTS,vorlage:VORLAGE,unterschrift:{striche}}),zurueck);
+  }catch(e){$('meldung').textContent='Das PDF ließ sich nicht erstellen. '+e.message}
 }
+
 $('form').addEventListener('submit',e=>{e.preventDefault();
-  if(schritt===seiten.length-1)return void senden();
-  let erster;for(const f of SCHRITTE[schritt].gruppen.flatMap(g=>g.felder)){const t=pruefe(f);melde(f,t);if(t&&!erster)erster=$(f.id)}
+  if(schritt===LETZTE)return void senden();
+  let erster;for(const f of felder(SCHRITTE[schritt])){const t=pruefe(f);melde(f,t);if(t&&!erster)erster=$(f.id)}
   if(erster)erster.focus();else zeige(schritt+1)});
-$('form').addEventListener('change',e=>{bedingt();
+$('form').addEventListener('change',e=>{const f=FELDER.find(f=>f.id===e.target.id);
+  if(f?.weg&&e.target.value)offen.add(f.id);bedingt();
   // Wer nach dem Unterschreiben etwas ändert, unterschreibt neu.
-  if(striche.length&&e.target.id!=='ortunter')uloeschen();const f=FELDER.find(f=>f.id===e.target.id);
+  if(striche.length&&e.target.id!=='ortunter')uloeschen();
   // Verzögert, damit die Schaltfläche beim Antippen nicht unter dem Finger wegrutscht.
   if(f)setTimeout(()=>melde(f,pruefe(f)),300)});
+$('form').addEventListener('click',e=>{const{auf,zu,geh}=e.target.dataset;
+  if(auf){offen.add(auf);bedingt();$(auf).focus()}
+  if(zu){if($(zu).value&&striche.length)uloeschen();offen.delete(zu);$(zu).value='';hinweis(box(zu),'',$(zu));bedingt()}
+  if(geh)zeige(+geh)});
 $('zurueck').onclick=()=>zeige(schritt-1);
-$('fuellen').onclick=()=>{if(gesendet)return;$('versand').hidden=true;$('form').hidden=false;uloeschen();setzen(TESTDATEN);FELDER.forEach(f=>melde(f,''));zeige(seiten.length-1)};
-const start=s=>{if(s?.d)setzen(s.d);else bedingt();if(s?.u)striche=s.u;zeige(s?.n||0,false)};
-let alt=null;try{alt=JSON.parse(lager.hol('entwurf'))}catch{}start(alt||{});
+$('fuellen').onclick=()=>{if(gesendet)return;uloeschen();setzen(TESTDATEN);FELDER.forEach(f=>melde(f,''));zeige(LETZTE)};
+let alt=null;try{alt=JSON.parse(lager.hol('entwurf'))}catch{}
+if(alt?.d){setzen(alt.d);striche=alt.u||[];zeige(LETZTE,false);if(alt.gefragt)senden(true)}else{bedingt();zeige(0,false)}
 }
 </script></body></html>

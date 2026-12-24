@@ -1,73 +1,84 @@
 // Felder des Datenblatts und Aufbau des PDFs, nach der Word-Vorlage der Schule.
 (() => {
   const JN = ['Ja', 'Nein'];
-  const jahr = (y) => ({ titel: 'Besuchsjahr ' + y, felder: [
-    { id: 'kg' + y.slice(2, 4), label: 'Kindergarten besucht?', typ: 'radio', opt: JN },
-    { id: 'kg' + y.slice(2, 4) + 'mon', label: 'Wie viele Monate?', typ: 'zahl', max: 12, halb: 1, wenn: ['kg' + y.slice(2, 4), 'Ja'] },
-    { id: 'kg' + y.slice(2, 4) + 'std', label: 'Stunden pro Woche, ca.', typ: 'zahl', max: 60, halb: 1, wenn: ['kg' + y.slice(2, 4), 'Ja'] },
-    { id: 'kg' + y.slice(2, 4) + 'spr', label: 'Sprachförderung pro Woche, ca. wie oft?', typ: 'zahl', max: 20, wenn: ['kg' + y.slice(2, 4), 'Ja'] },
-  ] });
-  const elternteil = (p, titel) => ({ titel, felder: [
+  // Zusätze: kurz = Name des Schritts, mehr = Feld erscheint erst nach Antippen dieses Textes,
+  // weg = Text zum Wegnehmen (das Feld muss dann ausgefüllt oder weggenommen werden), jn = Ja/Nein in einer Zeile.
+  const jahr = (y) => {
+    const k = 'kg' + y.slice(2, 4), wenn = [k, 'Ja'];
+    return [
+      { id: k, label: 'Besuchsjahr ' + y, typ: 'radio', opt: JN, jn: 1, trenn: y !== '2024/25' },
+      { id: k + 'mon', label: 'Wie viele Monate?', typ: 'zahl', max: 12, halb: 1, wenn },
+      { id: k + 'std', label: 'Stunden pro Woche, ca.', typ: 'zahl', max: 60, halb: 1, wenn },
+      { id: k + 'spr', label: 'Sprachförderung pro Woche, ca. wie oft?', typ: 'zahl', max: 20, wenn },
+    ];
+  };
+  const elternteil = (p, titel, von) => ({ titel, felder: [
     { id: p + 'name', label: 'Name', typ: 'text' },
     { id: p + 'geb', label: 'Geburtsdatum', typ: 'datum' },
-    { id: p + 'tel', label: 'Telefonnummer', typ: 'tel', halb: 1 },
-    { id: p + 'mail', label: 'E-Mail', typ: 'email', halb: 1 },
+    { id: p + 'tel', label: 'Telefonnummer', typ: 'tel' },
+    { id: p + 'mail', label: 'E-Mail', typ: 'email' },
     { id: p + 'beruf', label: 'Beruf', typ: 'text' },
-    { id: p + 'adr', label: 'Adresse, falls abweichend vom Kind', typ: 'text' },
+    { id: p + 'adr', label: 'Adresse ' + von, typ: 'text', mehr: 'Andere Adresse als das Kind', weg: 'Doch dieselbe Adresse wie das Kind' },
   ] });
 
   const SCHRITTE = [
-    { titel: 'Schüler/in', gruppen: [
-      { felder: [
+    { kurz: 'Kind', titel: 'Angaben zum Kind', gruppen: [
+      { titel: 'Name und Geburt', felder: [
         { id: 'vorname', label: 'Vorname(n)', typ: 'text', pflicht: 1 },
         { id: 'nachname', label: 'Nachname', typ: 'text', pflicht: 1 },
         { id: 'geschlecht', label: 'Geschlecht', typ: 'radio', opt: ['männlich', 'weiblich'] },
         { id: 'geb', label: 'Geburtsdatum', typ: 'datum', pflicht: 1 },
         { id: 'gebort', label: 'Geburtsort', typ: 'text', halb: 1 },
         { id: 'gebstaat', label: 'Geburtsstaat', typ: 'text', halb: 1 },
-        { id: 'staat1', label: 'Staatsbürgerschaft', typ: 'text', halb: 1 },
-        { id: 'staat2', label: 'Zweite Staatsbürgerschaft', typ: 'text', halb: 1 },
+      ] },
+      { titel: 'Staatsbürgerschaft, Sprache, Religion', felder: [
+        { id: 'staat1', label: 'Staatsbürgerschaft', typ: 'text' },
+        { id: 'staat2', label: 'Zweite Staatsbürgerschaft', typ: 'text', mehr: 'Zweite Staatsbürgerschaft hinzufügen' },
+        { id: 'sprache1', label: 'Erstsprache', typ: 'text' },
+        { id: 'sprache2', label: 'Zweitsprache', typ: 'text', mehr: 'Zweitsprache hinzufügen' },
         { id: 'religion', label: 'Religionsbekenntnis', typ: 'text' },
-        { id: 'sprache1', label: 'Erstsprache', typ: 'text', halb: 1 },
-        { id: 'sprache2', label: 'Zweitsprache', typ: 'text', halb: 1 },
-        { id: 'svnr', label: 'Sozialversicherungsnummer', typ: 'svnr', hilfe: '10 Ziffern, auf der e-card des Kindes' },
       ] },
       { titel: 'Wohnadresse', felder: [
         { id: 'adresse', label: 'Straße und Hausnummer', typ: 'text' },
-        { id: 'ort', label: 'PLZ und Ort (und Gemeinde, wenn abweichend)', typ: 'text' },
+        { id: 'ort', label: 'PLZ und Ort', typ: 'text', hilfe: 'Auch die Gemeinde, wenn sie abweicht' },
+      ] },
+      { titel: 'Versicherung', felder: [
+        { id: 'svnr', label: 'Sozialversicherungsnummer', typ: 'svnr', hilfe: '10 Ziffern, auf der e-card des Kindes' },
       ] },
     ] },
-    { titel: 'Eltern und Erziehungsberechtigte', text: 'Bitte so angeben, dass wir Sie im Notfall erreichen.', gruppen: [
-      { felder: [
-        { id: 'erz', label: 'Erziehungsberechtigt', typ: 'radio', opt: ['beide Elternteile', 'Mutter', 'Vater', 'andere Person'] },
-        { id: 'erzwer', label: 'Wer ist erziehungsberechtigt?', typ: 'text', wenn: ['erz', 'andere Person'] },
+    { kurz: 'Eltern', titel: 'Eltern und Erziehungsberechtigte', text: 'Bitte so angeben, dass wir Sie im Notfall erreichen.', gruppen: [
+      { titel: 'Wer ist erziehungsberechtigt?', felder: [
+        { id: 'erz', label: 'Erziehungsberechtigt', typ: 'radio', opt: ['beide Elternteile', 'Mutter', 'Vater', 'andere Person'], breite: '130px', still: 1 },
+        { id: 'erzwer', label: 'Name der Person', typ: 'text', wenn: ['erz', 'andere Person'] },
       ] },
-      elternteil('m', 'Mutter'), elternteil('v', 'Vater'),
+      elternteil('m', 'Mutter', 'der Mutter'), elternteil('v', 'Vater', 'des Vaters'),
     ] },
-    { titel: 'Weitere Angaben zum Kind', gruppen: [
-      { felder: [
+    { kurz: 'Gesundheit, Familie', titel: 'Weitere Angaben zum Kind', text: 'Nur ausfüllen, was zutrifft.', gruppen: [
+      { titel: 'Gesundheit und Förderung', felder: [
         { id: 'krank', label: 'Schulrelevante Krankheiten', typ: 'lang', hilfe: 'Allergien, Operationen, Unverträglichkeiten …' },
-        { id: 'besonder', label: 'Besonderheiten', typ: 'mehrfach', opt: ['Sehschwäche', 'Sprachfehler', 'Hörschwäche', 'Sonstiges'] },
+        { id: 'besonder', label: 'Besonderheiten', typ: 'mehrfach', opt: ['Sehschwäche', 'Sprachfehler', 'Hörschwäche', 'Sonstiges'], breite: '130px' },
         { id: 'sonst', label: 'Sonstige Besonderheit', typ: 'text', wenn: ['besonder', 'Sonstiges'] },
         { id: 'foerder', label: 'Außerschulische Fördermaßnahmen', typ: 'lang', hilfe: 'Heilpädagogische Familie, Ergotherapie, Logopädie …' },
-        { id: 'pflicht', label: 'Wunsch nach geändertem Schulpflichtbeginn', typ: 'datum', hilfe: 'Nur bei Wunsch: errechnetes Geburtsdatum laut Mutter-Kind-Pass' },
+      ] },
+      { titel: 'Familie und Schulbeginn', felder: [
         { id: 'geschw', label: 'Geschwister (Name, Alter)', typ: 'lang' },
-        { id: 'vorschule', label: 'Überlegungen zu Vorschule oder häuslichem Unterricht', typ: 'lang' },
+        { id: 'pflicht', label: 'Errechnetes Geburtsdatum laut Mutter-Kind-Pass', typ: 'datum', mehr: 'Wunsch nach geändertem Schulpflichtbeginn' },
+        { id: 'vorschule', label: 'Überlegungen zu Vorschule oder häuslichem Unterricht', typ: 'lang', mehr: 'Vorschule oder häuslicher Unterricht' },
       ] },
     ] },
-    { titel: 'Kindergarten', gruppen: [
-      { felder: [{ id: 'kgname', label: 'Name des Kindergartens', typ: 'text' }] },
-      jahr('2024/25'), jahr('2025/26'), jahr('2026/27'),
+    { kurz: 'Kindergarten', titel: 'Kindergarten', gruppen: [
+      { titel: 'Welcher Kindergarten?', felder: [{ id: 'kgname', label: 'Name des Kindergartens', typ: 'text' }] },
+      { titel: 'Wann besucht?', felder: [...jahr('2024/25'), ...jahr('2025/26'), ...jahr('2026/27')] },
     ] },
-    { titel: 'Anmeldungen und Zustimmungen', gruppen: [
-      { felder: [
-        { id: 'reli', label: 'Religion als Freigegenstand', typ: 'radio', opt: JN, hilfe: 'Für Kinder ohne religiöses Bekenntnis' },
-        { id: 'jod', label: 'Kaliumjodid-Tabletten im Notfall', typ: 'radio', opt: JN },
-        { id: 'weiter', label: 'Weitergabe von Informationen zur Schulreife bzw. „Übergabeblatt Sprachentwicklung“ aus dem Kindergarten', typ: 'radio', opt: JN },
+    { kurz: 'Zustimmungen', titel: 'Anmeldungen und Zustimmungen', gruppen: [
+      { titel: 'Bitte auswählen', felder: [
+        { id: 'reli', label: 'Religion als Freigegenstand', typ: 'radio', opt: JN, jn: 1, hilfe: 'Für Kinder ohne religiöses Bekenntnis' },
+        { id: 'jod', label: 'Kaliumjodid-Tabletten im Notfall', typ: 'radio', opt: JN, jn: 1 },
+        { id: 'weiter', label: 'Weitergabe von Informationen zur Schulreife bzw. „Übergabeblatt Sprachentwicklung“ aus dem Kindergarten', typ: 'radio', opt: JN, jn: 1 },
       ] },
-      { titel: 'Schulische Tagesbetreuung (nur zur Orientierung)', felder: [
-        { id: 'betr', label: 'Anmeldung', typ: 'radio', opt: JN },
-        { id: 'tage', label: 'Anzahl Betreuungstage', typ: 'radio', opt: ['1', '2', '3', '4', '5'], wenn: ['betr', 'Ja'] },
+      { titel: 'Schulische Tagesbetreuung', felder: [
+        { id: 'betr', label: 'Anmeldung', typ: 'radio', opt: JN, jn: 1, hilfe: 'Nur zur Orientierung' },
+        { id: 'tage', label: 'Anzahl Betreuungstage', typ: 'radio', opt: ['1', '2', '3', '4', '5'], breite: '44px', wenn: ['betr', 'Ja'] },
       ] },
     ] },
   ];
@@ -190,7 +201,7 @@
       const zeile = (t, g, art) => { stil(g, art); for (const z of doc.splitTextToSize(t, 460)) { if (y > 790) { doc.addPage(); y = 60; } doc.text(z, 68, y); y += g * 1.25; } };
       zeile(`Ergänzung zum Datenblatt: ${w.vorname} ${w.nachname}`, 14, 'bold');
       const namen = { mkontakt: 'Mutter: Telefonnummer/E-Mail', vkontakt: 'Vater: Telefonnummer/E-Mail', ortunter: 'Ort' };
-      for (const s of SCHRITTE) for (const g of s.gruppen) for (const f of g.felder) namen[f.id] = (/^[MV]/.test(g.titel || '') ? g.titel + ': ' : '') + f.label;
+      for (const s of SCHRITTE) for (const g of s.gruppen) for (const f of g.felder) namen[f.id] = (/^(Mutter|Vater)$/.test(g.titel || '') ? g.titel + ': ' : '') + f.label;
       for (const [id, text] of zusatz) { y += 12; zeile(namen[id], 11, 'bold'); zeile(text, 11); }
     }
     return doc;
